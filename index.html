@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Робочий кабінет ЦЗ — Шосткинський фаховий медичний коледж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================ TOKENS ============================ */
+:root{
+  --paper:#F5F4EF; --surface:#FFFFFF; --surface2:#FAF9F4; --scrim:rgba(15,23,42,.46);
+  --ink:#0F1B33; --ink2:#33405C; --muted:#5C6577; --line:#E4E1D5; --line2:#D4D0C2;
+  --blue:#1D4ED8; --blue2:#2563EB; --blue-deep:#172554; --blue-tint:#EDF2FE;
+  --sky:#0284C7; --sky-tint:#E7F4FC;
+  --orange:#EA580C; --orange2:#F97316; --orange-ink:#9A3412; --orange-tint:#FFF2E8;
+  --amber:#D97706; --amber-ink:#92400E; --amber-tint:#FDF4E3;
+  --red:#DC2626; --red-ink:#B91C1C; --red-tint:#FDECEC;
+  --green:#059669; --green-ink:#047857; --green-tint:#E6F5EF;
+  --teal:#0D9488; --teal-ink:#0F766E; --teal-tint:#E4F4F2;
+  --slate:#64748B; --slate-tint:#EDF0F4;
+  --r-lg:16px; --r-md:12px; --r-sm:9px;
+  --sh1:0 1px 2px rgba(15,27,51,.05),0 12px 32px -20px rgba(23,37,84,.28);
+  --sh2:0 30px 70px -28px rgba(23,37,84,.4);
+  --fd:'Unbounded',system-ui,sans-serif; --fb:'Inter',system-ui,sans-serif; --fm:'JetBrains Mono',ui-monospace,monospace;
+  --topbar:66px; --side:266px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--fb); font-size:14px; color:var(--ink); background:var(--paper);
+  background-image:linear-gradient(rgba(23,37,84,.033) 1px,transparent 1px),linear-gradient(90deg,rgba(23,37,84,.033) 1px,transparent 1px);
+  background-size:34px 34px; min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+#bg-aura{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(720px 460px at 88% -6%,rgba(249,115,22,.13),transparent 62%),
+             radial-gradient(760px 520px at -8% 22%,rgba(37,99,235,.10),transparent 60%),
+             radial-gradient(560px 420px at 55% 108%,rgba(13,148,136,.08),transparent 62%);}
+#bg-aura::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");}
+::selection{background:#FDBA74;color:#431407}
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:#C9C4B4 var(--paper)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:#C9C4B4;border-radius:8px;border:3px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:13.5px;color:var(--ink)}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px;border-radius:6px}
+.mono{font-family:var(--fm)}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:15px;height:15px}.ic.lg{width:22px;height:22px}
+/* ============================ SIDEBAR ============================ */
+#sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);z-index:60;display:flex;flex-direction:column;
+  background:linear-gradient(178deg,#FFFFFF 0%,#FAF8F2 100%);border-right:1px solid var(--line);box-shadow:8px 0 34px -26px rgba(23,37,84,.3)}
+#sidebar .hazard{height:6px;background:repeating-linear-gradient(135deg,var(--orange) 0 12px,#FFE8D6 12px 24px)}
+.side-logo{display:flex;gap:12px;align-items:center;padding:18px 18px 14px}
+.logo-shield{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(150deg,var(--blue2),var(--blue-deep));box-shadow:0 8px 18px -8px rgba(29,78,216,.6);position:relative}
+.logo-shield::after{content:"";position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:6px;background:linear-gradient(140deg,var(--orange2),var(--orange));border:2.5px solid #fff}
+.logo-shield .ic{width:24px;height:24px}
+.side-logo b{font-family:var(--fd);font-weight:700;font-size:13.5px;letter-spacing:.02em;display:block;line-height:1.25}
+.side-logo span{font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.side-nav{flex:1;overflow-y:auto;padding:6px 12px 12px}
+.nav-group{font-size:10px;font-weight:800;letter-spacing:.14em;color:#9AA1B0;text-transform:uppercase;padding:14px 8px 6px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:10px 11px;border:1px solid transparent;background:none;border-radius:11px;
+  font-size:13.5px;font-weight:600;color:var(--ink2);text-align:left;transition:.18s;position:relative}
+.nav-btn .ic{color:#8B93A6;transition:.18s}
+.nav-btn:hover{background:#F1EFE7;color:var(--ink)}
+.nav-btn:hover .ic{color:var(--orange)}
+.nav-btn.on{background:linear-gradient(120deg,var(--blue-tint),#F4F7FF);border-color:#D8E2FB;color:var(--blue-deep)}
+.nav-btn.on .ic{color:var(--blue)}
+.nav-btn.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--orange2),var(--orange))}
+.nav-badge{margin-left:auto;font-family:var(--fm);font-size:10.5px;font-weight:700;background:#ECEAE1;color:var(--ink2);padding:2px 7px;border-radius:20px}
+.nav-btn.on .nav-badge{background:#fff;color:var(--blue)}
+.nav-dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--red-tint);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(220,38,38,.12)}}
+.side-officer{margin:10px 12px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:var(--sh1)}
+.side-officer .row{display:flex;gap:10px;align-items:center}
+.avatar{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:13px;color:#fff;
+  background:linear-gradient(145deg,var(--orange2),var(--orange));box-shadow:0 6px 14px -6px rgba(234,88,12,.55)}
+.side-officer b{font-size:12.5px;display:block}
+.side-officer small{font-size:10.5px;color:var(--muted);display:block;margin-top:1px}
+.side-foot{padding:0 18px 14px;font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-tint);animation:pulse 2s infinite}
+#save-ind{transition:.3s}
+#save-ind.flash{color:var(--green-ink);font-weight:700}
+#side-scrim{position:fixed;inset:0;background:var(--scrim);z-index:55;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(2px)}
+/* ============================ MAIN / TOPBAR ============================ */
+#main{margin-left:var(--side);position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+#topbar{position:sticky;top:0;z-index:50;height:var(--topbar);display:flex;align-items:center;gap:14px;padding:0 22px;
+  background:rgba(250,249,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+#tb-title h1{font-family:var(--fd);font-size:15px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+#tb-title p{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+#search-wrap{flex:1;max-width:430px;margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line2);
+  border-radius:11px;padding:0 10px;height:40px;transition:.2s;color:var(--muted)}
+#search-wrap:focus-within{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.14);color:var(--blue)}
+#global-search{border:0;outline:0;background:none;flex:1;height:100%;font-size:13px}
+#search-wrap kbd{font-family:var(--fm);font-size:10px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--muted);background:var(--surface2)}
+#search-x{border:0;background:none;color:var(--muted);display:grid;place-items:center;padding:2px}
+#search-x:hover{color:var(--red)}
+#tb-right{display:flex;align-items:center;gap:10px}
+#date-chip{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;font-size:11px;color:var(--muted);font-weight:600}
+#clock{font-family:var(--fm);font-size:14px;font-weight:700;color:var(--blue-deep);letter-spacing:.04em}
+.icon-btn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;color:var(--ink2);transition:.18s}
+.icon-btn:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-1px)}
+.icon-btn.muted{color:var(--red-ink);border-color:#F3C6C6;background:var(--red-tint)}
+.only-mobile{display:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;border:1px solid var(--line2);background:#fff;color:var(--ink);
+  font-weight:600;font-size:13px;padding:9px 15px;transition:.18s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);border-color:#B9B4A4;box-shadow:var(--sh1)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--blue2),var(--blue));border-color:var(--blue);color:#fff;box-shadow:0 8px 20px -8px rgba(29,78,216,.55)}
+.btn-primary:hover{border-color:var(--blue-deep);box-shadow:0 12px 26px -8px rgba(29,78,216,.65);filter:brightness(1.06)}
+.btn-accent{background:var(--orange-tint);border-color:#FCC9A4;color:var(--orange-ink)}
+.btn-accent:hover{border-color:var(--orange);color:var(--orange-ink)}
+.btn-danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn-danger:hover{border-color:var(--red-ink);filter:brightness(1.05)}
+.btn-success{background:var(--green-ink);border-color:var(--green-ink);color:#fff}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn-ghost:hover{background:#EFEDE4;box-shadow:none;border-color:transparent}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:9px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+/* ============================ VIEWS ============================ */
+#views{flex:1;width:100%;max-width:1460px;margin:0 auto;padding:24px 26px 40px}
+.view[hidden]{display:none}
+#foot{padding:16px 26px 26px;font-size:11px;color:#9AA1B0;text-align:center}
+.rv{opacity:0;transform:translateY(12px);animation:rvIn .55s cubic-bezier(.2,.7,.3,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes rvIn{to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh1);padding:18px 20px;position:relative}
+.card-h{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.card-h .chi{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center}
+.card-h h3{font-family:var(--fd);font-size:13px;font-weight:700;letter-spacing:.01em}
+.card-h p{font-size:11px;color:var(--muted);margin-top:2px}
+.card-h .spacer{flex:1}
+.chi.blue{background:var(--blue-tint);color:var(--blue)} .chi.orange{background:var(--orange-tint);color:var(--orange)}
+.chi.green{background:var(--green-tint);color:var(--green-ink)} .chi.red{background:var(--red-tint);color:var(--red-ink)}
+.chi.sky{background:var(--sky-tint);color:var(--sky)} .chi.teal{background:var(--teal-tint);color:var(--teal-ink)}
+.chi.amber{background:var(--amber-tint);color:var(--amber-ink)} .chi.slate{background:var(--slate-tint);color:var(--slate)}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+/* pills & chips */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;border:1px solid transparent;white-space:nowrap}
+.pill .ic{width:13px;height:13px}
+.pill.green{background:var(--green-tint);color:var(--green-ink);border-color:#BFE6D6}
+.pill.blue{background:var(--blue-tint);color:var(--blue);border-color:#CFDCFA}
+.pill.slate{background:var(--slate-tint);color:#475569;border-color:#D9DFE8}
+.pill.red{background:var(--red-tint);color:var(--red-ink);border-color:#F3C6C6}
+.pill.amber{background:var(--amber-tint);color:var(--amber-ink);border-color:#F1DDB4}
+.pill.sky{background:var(--sky-tint);color:#0369A1;border-color:#C4E4F5}
+.pill.teal{background:var(--teal-tint);color:var(--teal-ink);border-color:#BBE3DE}
+.pill.orange{background:var(--orange-tint);color:var(--orange-ink);border-color:#FCC9A4}
+button.pill{cursor:pointer;transition:.15s}
+button.pill:hover{transform:translateY(-1px);filter:brightness(.97)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:2.5px 8px;border-radius:7px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.tag .ic{width:12px;height:12px}
+/* ============================ DASHBOARD ============================ */
+.hero{overflow:hidden;padding:0}
+.hero .hazard{height:7px;background:repeating-linear-gradient(135deg,var(--orange) 0 14px,#FFE8D6 14px 28px)}
+.hero-in{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;padding:24px 26px}
+.hero-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:var(--orange-ink);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:"";width:22px;height:2px;background:var(--orange)}
+.hero h2{font-family:var(--fd);font-size:clamp(19px,2.3vw,27px);font-weight:800;line-height:1.22;margin:10px 0 14px;color:var(--blue-deep)}
+.hero-officer{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.hero-officer .avatar{width:46px;height:46px;font-size:15px;border-radius:13px}
+.hero-officer b{font-size:15.5px;display:block}
+.hero-officer .chips{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.hero-right{border-left:1px dashed var(--line2);padding-left:24px;display:flex;flex-direction:column;gap:13px}
+.hr-date{font-size:12px;color:var(--muted);font-weight:600}
+.hr-date b{display:block;font-family:var(--fd);font-size:15px;color:var(--ink);margin-top:3px;text-transform:capitalize}
+.hr-next{background:linear-gradient(130deg,var(--orange-tint),#FFF9F3);border:1px solid #FCC9A4;border-radius:13px;padding:12px 14px}
+.hr-next small{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-ink)}
+.hr-next .cd{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.hr-next .cd b{font-family:var(--fd);font-size:34px;font-weight:800;color:var(--orange);line-height:1}
+.hr-next .cd span{font-size:12px;font-weight:700;color:var(--orange-ink)}
+.hr-next p{font-size:11.5px;color:var(--ink2);margin-top:5px;line-height:1.4}
+.hr-year small{font-size:10.5px;color:var(--muted);font-weight:700;display:flex;justify-content:space-between}
+.pbar{height:8px;border-radius:8px;background:#ECEAE0;overflow:hidden;margin-top:6px;position:relative}
+.pbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--blue2),var(--sky));transition:width 1s cubic-bezier(.2,.7,.3,1)}
+.pbar.orange i{background:linear-gradient(90deg,var(--orange2),var(--amber))}
+.pbar.green i{background:linear-gradient(90deg,#10B981,var(--green))}
+.alert-strip{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--red-tint),#FFF6F6);border:1px solid #F3C6C6;
+  border-radius:13px;padding:12px 16px;color:var(--red-ink);font-weight:600;font-size:13px}
+.alert-strip .ic{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.kpi{padding:16px 17px;transition:.2s;cursor:default}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.kpi .top{display:flex;align-items:center;justify-content:space-between}
+.kpi .num{font-family:var(--fd);font-size:29px;font-weight:800;line-height:1;margin-top:10px}
+.kpi small{font-size:11px;color:var(--muted);font-weight:600;display:block;margin-top:5px}
+.kpi .lbl{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.kpi.c-blue .num{color:var(--blue)} .kpi.c-green .num{color:var(--green-ink)} .kpi.c-sky .num{color:var(--sky)}
+.kpi.c-red .num{color:var(--red)} .kpi.c-teal .num{color:var(--teal-ink)}
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.donut-box{position:relative;width:172px;height:172px;flex:none}
+.donut-box svg{width:100%;height:100%}
+.dseg{transition:stroke-dasharray .9s cubic-bezier(.2,.7,.3,1)}
+.donut-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut-center b{font-family:var(--fd);font-size:27px;font-weight:800;color:var(--blue-deep)}
+.donut-center small{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.legend{flex:1;min-width:150px;display:flex;flex-direction:column;gap:8px}
+.legend button{display:flex;align-items:center;gap:9px;background:none;border:0;padding:6px 8px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--ink2);transition:.15s;text-align:left}
+.legend button:hover{background:var(--surface2)}
+.legend .dot{width:11px;height:11px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;font-family:var(--fm);font-size:13px}
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:7px;height:168px;padding-top:20px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;cursor:pointer;border-radius:8px;padding:4px 2px;transition:.15s;position:relative}
+.bar-col:hover{background:var(--surface2)}
+.bar-col .bar-val{font-family:var(--fm);font-size:10.5px;font-weight:700;color:var(--ink2)}
+.bar{width:100%;max-width:34px;border-radius:6px 6px 3px 3px;height:0;transition:height .8s cubic-bezier(.2,.7,.3,1);min-height:3px}
+.bar-col .bar-lab{font-size:9.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.bar-col.now .bar-lab{color:var(--orange-ink)}
+.bar-col.now::after{content:"";position:absolute;bottom:-7px;width:16px;height:3px;border-radius:3px;background:var(--orange)}
+.bq1{background:linear-gradient(180deg,#38BDF8,var(--sky))}.bq2{background:linear-gradient(180deg,#34D399,var(--green))}
+.bq3{background:linear-gradient(180deg,#FBBF24,var(--amber))}.bq4{background:linear-gradient(180deg,var(--orange2),var(--orange))}
+.bq5{background:linear-gradient(180deg,#818CF8,#4F46E5)}
+/* lists */
+.mini-list{display:flex;flex-direction:column;gap:4px}
+.mini-item{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:11px;border:1px solid transparent;transition:.15s;cursor:pointer;background:none;text-align:left;width:100%}
+.mini-item:hover{background:var(--surface2);border-color:var(--line)}
+.mini-item .dt{font-family:var(--fm);font-size:11px;font-weight:700;color:var(--blue-deep);background:var(--blue-tint);border-radius:8px;padding:5px 8px;flex:none;min-width:76px;text-align:center}
+.mini-item .tt{flex:1;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini-item .dd{font-size:10.5px;font-weight:800;color:var(--muted);flex:none}
+.mini-item .dd.warn{color:var(--amber-ink)} .mini-item .dd.bad{color:var(--red-ink)}
+.act-item{display:flex;gap:11px;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:12.5px}
+.act-item:last-child{border-bottom:0}
+.act-item .ai{width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center}
+.act-item .ai .ic{width:14px;height:14px}
+.act-item p{line-height:1.4;color:var(--ink2)}
+.act-item time{font-family:var(--fm);font-size:10px;color:#9AA1B0;display:block;margin-top:2px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{display:flex;flex-direction:column;gap:9px;align-items:flex-start;padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--surface2);transition:.18s;text-align:left}
+.quick:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:var(--sh1);background:#fff}
+.quick .ic{color:var(--orange)}
+.quick b{font-size:12px;line-height:1.3}
+.quick small{font-size:10.5px;color:var(--muted)}
+/* ============================ TASKS ============================ */
+.toolbar{position:sticky;top:var(--topbar);z-index:30;background:rgba(245,244,239,.92);backdrop-filter:blur(10px);padding:12px 0;margin:-4px 0 12px;border-bottom:1px solid var(--line)}
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.vchip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:20px;border:1px solid var(--line2);background:#fff;font-size:12px;font-weight:700;color:var(--ink2);transition:.15s}
+.vchip:hover{border-color:var(--blue2);color:var(--blue)}
+.vchip.on{background:linear-gradient(130deg,var(--blue2),var(--blue));border-color:var(--blue);color:#fff;box-shadow:0 6px 14px -6px rgba(29,78,216,.5)}
+.vchip .vx{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.25)}
+.vchip:not(.on) .vx{background:#ECEAE1}
+.vchip .vx:hover{background:var(--red);color:#fff}
+.filters-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.sel{height:37px;border:1px solid var(--line2);border-radius:10px;background:#fff;padding:0 30px 0 11px;font-size:12.5px;font-weight:600;color:var(--ink2);
+  appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235C6577' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;cursor:pointer;transition:.15s}
+.sel:hover{border-color:var(--blue2)}
+.res-count{font-size:12px;color:var(--muted);font-weight:600;margin-left:auto}
+.qchip{display:inline-flex;align-items:center;gap:7px;background:var(--amber-tint);border:1px solid #F1DDB4;color:var(--amber-ink);font-size:12px;font-weight:700;padding:6px 11px;border-radius:10px}
+.qchip button{border:0;background:none;color:inherit;display:grid;place-items:center}
+.bulkbar{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,var(--blue-deep),#1E3A8A);color:#fff;border-radius:13px;padding:10px 15px;margin-bottom:12px;box-shadow:var(--sh2);flex-wrap:wrap}
+.bulkbar b{font-family:var(--fm);font-size:13px}
+.bulkbar .btn{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff}
+.bulkbar .btn:hover{background:rgba(255,255,255,.22)}
+.bulkbar .btn.danger{background:var(--red);border-color:var(--red)}
+.tlist{border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;box-shadow:var(--sh1);overflow:hidden}
+.thead,.trow{display:grid;grid-template-columns:30px 34px 46px 1fr 168px 138px 128px 78px;gap:10px;align-items:center;padding:11px 14px}
+.thead{background:var(--surface2);border-bottom:1px solid var(--line);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8B93A6}
+.trow{border-bottom:1px solid #EFEDE5;cursor:pointer;transition:background .15s;position:relative}
+.trow:last-child{border-bottom:0}
+.trow:hover{background:#FBFAF5}
+.trow.sel{background:var(--blue-tint)}
+.trow.flash{animation:flash 1.4s ease}
+@keyframes flash{0%{background:#FFF2E8}60%{background:#FFF8F1}100%{background:transparent}}
+.trow.drop-above::before,.trow.drop-below::after{content:"";position:absolute;left:8px;right:8px;height:3px;border-radius:3px;background:var(--orange);box-shadow:0 0 0 2px var(--orange-tint)}
+.trow.drop-above::before{top:-2px}.trow.drop-below::after{bottom:-2px}
+.trow.dragging{opacity:.4}
+.grip{color:#C6C1B2;cursor:grab;display:grid;place-items:center;opacity:0;transition:.15s}
+.trow:hover .grip{opacity:1}
+.grip:active{cursor:grabbing}
+.trow input[type=checkbox],.thead input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+.tnum{font-family:var(--fm);font-size:11px;font-weight:700;color:var(--muted)}
+.tnum .pd{display:inline-block;width:7px;height:7px;border-radius:3px;margin-right:5px}
+.pd.work{background:var(--teal)} .pd.main{background:var(--blue)}
+.ttitle{font-size:13px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ttitle .sub{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
+.tresp{font-size:11.5px;color:var(--muted);line-height:1.45}
+.tdue{font-family:var(--fm);font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.5}
+.tdue .rel{display:block;font-family:var(--fb);font-size:10px;font-weight:800}
+.rel.ok{color:var(--muted)} .rel.warn{color:var(--amber-ink)} .rel.bad{color:var(--red-ink)} .rel.good{color:var(--green-ink)}
+.tacts{display:flex;gap:4px;justify-content:flex-end}
+.tacts button{width:29px;height:29px;border-radius:8px;border:1px solid transparent;background:none;color:#9AA1B0;display:grid;place-items:center;transition:.15s}
+.tacts button:hover{background:var(--blue-tint);color:var(--blue);border-color:#CFDCFA}
+.tacts button.del:hover{background:var(--red-tint);color:var(--red);border-color:#F3C6C6}
+.empty{padding:52px 20px;text-align:center;color:var(--muted)}
+.empty .ic{width:44px;height:44px;color:#C6C1B2;margin-bottom:12px}
+.empty b{display:block;font-size:15px;color:var(--ink2);margin-bottom:5px}
+/* ============================ CALENDAR ============================ */
+.year-strip{display:grid;grid-template-columns:repeat(13,1fr);gap:7px}
+.ym-cell{border:1px solid var(--line);border-radius:11px;background:#fff;padding:9px 6px;text-align:center;cursor:pointer;transition:.15s;position:relative;overflow:hidden}
+.ym-cell:hover{transform:translateY(-2px);border-color:var(--blue2);box-shadow:var(--sh1)}
+.ym-cell::before{content:"";position:absolute;inset:auto 0 0 0;height:calc(var(--a)*100%);background:linear-gradient(180deg,rgba(37,99,235,.10),rgba(37,99,235,.2));transition:.3s}
+.ym-cell.now{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-tint)}
+.ym-cell b{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);position:relative}
+.ym-cell span{display:block;font-family:var(--fm);font-size:15px;font-weight:700;color:var(--blue-deep);margin-top:3px;position:relative}
+.ym-cell.now b{color:var(--orange-ink)}
+.month-block{margin-top:20px}
+.month-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.month-h h3{font-family:var(--fd);font-size:15px;font-weight:700;text-transform:capitalize}
+.month-h .cnt{font-family:var(--fm);font-size:11px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);padding:3px 9px;border-radius:20px}
+.month-h .line{flex:1;height:1px;background:var(--line2)}
+.today-line{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--orange-ink);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.today-line::before,.today-line::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--orange) 0 8px,transparent 8px 14px)}
+.cal-event{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:7px;cursor:pointer;transition:.15s}
+.cal-event:hover{border-color:var(--blue2);transform:translateX(4px);box-shadow:var(--sh1)}
+.cal-event .dt{font-family:var(--fm);font-weight:700;font-size:12px;color:var(--blue-deep);background:var(--blue-tint);border-radius:9px;padding:6px 9px;flex:none;min-width:64px;text-align:center}
+.cal-event.past .dt{background:var(--slate-tint);color:var(--slate)}
+.cal-event .tt{flex:1;font-size:12.5px;font-weight:600;line-height:1.4}
+/* ============================ SHELTER ============================ */
+.check-group{margin-bottom:14px}
+.check-group h4{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.check-group h4 .gp{margin-left:auto;font-family:var(--fm);font-size:10.5px;color:var(--ink2)}
+.check-item{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:#fff;margin-bottom:6px;cursor:pointer;transition:.15s}
+.check-item:hover{border-color:var(--blue2)}
+.check-item.done{background:var(--green-tint);border-color:#BFE6D6}
+.check-item .cb{width:21px;height:21px;flex:none;border-radius:7px;border:2px solid var(--line2);display:grid;place-items:center;color:#fff;transition:.18s;background:#fff}
+.check-item.done .cb{background:var(--green-ink);border-color:var(--green-ink)}
+.check-item .cb .ic{width:13px;height:13px;opacity:0;transform:scale(.4);transition:.18s}
+.check-item.done .cb .ic{opacity:1;transform:scale(1)}
+.check-item span{font-size:12.5px;font-weight:600;line-height:1.35}
+.check-item.done span{color:var(--green-ink)}
+.check-item time{margin-left:auto;font-family:var(--fm);font-size:9.5px;color:#9AA1B0;flex:none}
+.ext-row{display:grid;grid-template-columns:1fr 150px 118px 108px;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px dashed var(--line);font-size:12.5px}
+.ext-row:last-child{border-bottom:0}
+.ext-row b{font-size:12.5px}
+.ext-row small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.stock-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.stock-item:last-child{border-bottom:0}
+.stock-item .si{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--teal-tint);color:var(--teal-ink)}
+.stock-item .info{flex:1}
+.stock-item .info b{font-size:12.5px}
+.stock-item .info .pbar{margin-top:6px;height:6px}
+.stepper{display:flex;align-items:center;gap:7px}
+.stepper button{width:29px;height:29px;border-radius:9px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;color:var(--ink2);transition:.15s}
+.stepper button:hover{border-color:var(--orange);color:var(--orange);transform:scale(1.08)}
+.stepper b{font-family:var(--fm);font-size:15px;min-width:38px;text-align:center}
+.stepper small{font-size:10px;color:var(--muted)}
+/* ============================ ORDER ============================ */
+.order-grid{display:grid;grid-template-columns:392px 1fr;gap:18px;align-items:start}
+.order-form .og{margin-bottom:16px}
+.order-form .og h4{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.order-form .og h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.ofield{margin-bottom:9px}
+.ofield label{font-size:11.5px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.ofield label .st{width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none}
+.ofield.filled label .st{background:var(--green)}
+.ofield input{width:100%;height:38px;border:1px solid var(--line2);border-radius:10px;padding:0 11px;background:#fff;transition:.15s;font-size:12.5px}
+.ofield input:focus{outline:0;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+.ofield.filled input{border-color:#BFE6D6;background:#FBFEFC}
+.order-preview-pane{position:sticky;top:calc(var(--topbar) + 16px)}
+.doc-sheet{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--sh2);padding:44px 48px;font-family:'Times New Roman',Georgia,serif;font-size:14px;line-height:1.55;color:#111;max-height:calc(100vh - 210px);overflow-y:auto}
+.doc-sheet .dc{text-align:center}
+.doc-sheet h1{font-size:15px;font-weight:700;text-transform:uppercase;margin:14px 0 4px}
+.doc-sheet h2{font-size:14px;font-weight:700;margin:12px 0}
+.doc-sheet p{margin:8px 0;text-align:justify}
+.doc-sheet .nakaz{font-weight:700;letter-spacing:.35em;text-align:center;font-size:16px;margin:16px 0 4px}
+.doc-sheet .meta-line{display:flex;justify-content:space-between;margin:10px 0}
+.doc-sheet .clause{margin:9px 0;text-align:justify}
+.doc-sheet .subclause{margin:6px 0 6px 22px;text-align:justify}
+.doc-sheet .sig{display:flex;justify-content:space-between;margin-top:26px;font-weight:600}
+.doc-sheet table{border-collapse:collapse;width:100%;margin:12px 0;font-size:12px}
+.doc-sheet th,.doc-sheet td{border:1px solid #444;padding:5px 7px;vertical-align:top;text-align:left}
+.doc-sheet th{background:#F1EFE8;font-weight:700}
+.doc-sheet .secrow td{background:#EAE7DC;font-weight:700;text-align:center;font-style:italic}
+.ov{background:linear-gradient(transparent 62%,#DCE9FD 62%);font-weight:600;padding:0 2px;border-radius:2px}
+.ob{color:var(--orange);background:var(--orange-tint);border-bottom:2px dotted var(--orange);border-radius:3px;padding:0 3px;font-family:var(--fm);font-size:.82em;letter-spacing:.05em}
+.no-hl .ob{color:#111;background:none;border-bottom:0;font-family:inherit;font-size:inherit;letter-spacing:0}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.hl-toggle{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer;margin-left:auto}
+.hl-toggle input{accent-color:var(--orange);width:15px;height:15px}
+/* ============================ DOCS ============================ */
+.doc-card{display:flex;flex-direction:column;gap:12px;transition:.2s}
+.doc-card:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.doc-card .kind{align-self:flex-start}
+.doc-card h3{font-size:14.5px;font-weight:700;line-height:1.4}
+.doc-card .meta{font-size:11.5px;color:var(--muted)}
+.doc-card .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+/* ============================ ALERTS ============================ */
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.contact{border-radius:14px;padding:16px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);transition:.18s;display:block}
+.contact:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.contact .ci{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px}
+.contact b{font-family:var(--fd);font-size:26px;font-weight:800;display:block;line-height:1}
+.contact span{font-size:11.5px;font-weight:700;color:var(--muted);display:block;margin-top:6px}
+.contact.c101 .ci{background:var(--red-tint);color:var(--red)} .contact.c101 b{color:var(--red)}
+.contact.c102 .ci{background:var(--blue-tint);color:var(--blue)} .contact.c102 b{color:var(--blue)}
+.contact.c103 .ci{background:var(--green-tint);color:var(--green-ink)} .contact.c103 b{color:var(--green-ink)}
+.contact.c104 .ci{background:var(--amber-tint);color:var(--amber-ink)} .contact.c104 b{color:var(--amber-ink)}
+.siren-card{overflow:hidden}
+.siren-flex{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.siren-visual{width:130px;height:130px;flex:none;position:relative;display:grid;place-items:center}
+.siren-visual .core{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--orange2),var(--orange));box-shadow:0 10px 26px -8px rgba(234,88,12,.6);z-index:2}
+.siren-visual .ring{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(234,88,12,.35);opacity:.5}
+.siren-on .ring{animation:sring 1.5s ease-out infinite}
+.siren-on .ring:nth-child(2){animation-delay:.5s}
+.siren-on .ring:nth-child(3){animation-delay:1s}
+.siren-on .core{animation:shake .35s infinite}
+@keyframes sring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.siren-banner{display:none;margin-top:14px;border-radius:11px;padding:11px 15px;font-weight:800;font-size:12.5px;letter-spacing:.06em;color:#fff;text-align:center;
+  background:repeating-linear-gradient(135deg,var(--orange) 0 18px,#C2410C 18px 36px);background-size:200% 100%;animation:hzm 1.2s linear infinite}
+.siren-on .siren-banner{display:block}
+@keyframes hzm{to{background-position:-51px 0}}
+.algo-step{display:flex;gap:13px;padding:11px;border-radius:12px;border:1px solid var(--line);background:#fff;margin-bottom:8px;cursor:pointer;transition:.15s;align-items:flex-start}
+.algo-step:hover{border-color:var(--blue2)}
+.algo-step .n{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--fm);font-weight:700;font-size:12px;background:var(--slate-tint);color:var(--slate);border:2px solid var(--line2);transition:.2s}
+.algo-step.done{background:var(--green-tint);border-color:#BFE6D6}
+.algo-step.done .n{background:var(--green-ink);border-color:var(--green-ink);color:#fff}
+.algo-step b{font-size:13px;display:block}
+.algo-step p{font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:3px}
+.algo-step .who{margin-top:5px}
+.rules-list{counter-reset:r;list-style:none}
+.rules-list li{counter-increment:r;display:flex;gap:11px;padding:7px 0;font-size:12.5px;line-height:1.5;border-bottom:1px dashed var(--line)}
+.rules-list li:last-child{border:0}
+.rules-list li::before{content:counter(r,decimal-leading-zero);font-family:var(--fm);font-weight:700;font-size:11px;color:var(--orange);flex:none;padding-top:2px}
+/* ============================ DRAWER / MODAL / TOAST ============================ */
+#drawer-wrap,#modal-wrap{position:fixed;inset:0;z-index:80;visibility:hidden;pointer-events:none}
+#drawer-wrap.open,#modal-wrap.open{visibility:visible;pointer-events:auto}
+#drawer-wrap .scrim,#modal-wrap .scrim{position:absolute;inset:0;background:var(--scrim);opacity:0;transition:.28s;backdrop-filter:blur(3px)}
+#drawer-wrap.open .scrim,#modal-wrap.open .scrim{opacity:1}
+#drawer{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--surface);box-shadow:-30px 0 70px -30px rgba(23,37,84,.5);
+  transform:translateX(102%);transition:transform .32s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column}
+#drawer-wrap.open #drawer{transform:none}
+.drawer-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:var(--surface2)}
+.drawer-h .hazard-v{width:5px;align-self:stretch;border-radius:4px;background:repeating-linear-gradient(180deg,var(--orange) 0 8px,#FFE8D6 8px 16px)}
+.drawer-b{flex:1;overflow-y:auto;padding:18px 20px}
+.drawer-f{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:9px;background:var(--surface2)}
+.d-title{font-size:16px;font-weight:700;line-height:1.4;margin:10px 0 14px}
+.d-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.d-meta .m{background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:9px 12px}
+.d-meta .m small{font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9AA1B0;display:block}
+.d-meta .m b{font-size:12.5px;display:block;margin-top:3px;line-height:1.4}
+.d-sec{margin-bottom:14px}
+.d-sec h5{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.d-sec p{font-size:13px;line-height:1.6;color:var(--ink2)}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line2);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;border-radius:8px;padding:8px 4px;font-size:11.5px;font-weight:700;color:var(--muted);transition:.15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:var(--sh1);color:var(--ink)}
+.seg button.on.s-done{color:var(--green-ink)} .seg button.on.s-progress{color:var(--blue)} .seg button.on.s-planned{color:#475569}
+.notes-ta{width:100%;min-height:88px;border:1px solid var(--line2);border-radius:11px;padding:11px;resize:vertical;font-size:12.5px;line-height:1.55;background:#fff}
+.notes-ta:focus{outline:0;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+.saved-hint{font-size:10.5px;color:var(--green-ink);font-weight:700;opacity:0;transition:.3s;margin-top:4px}
+.saved-hint.show{opacity:1}
+#modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);opacity:0;transition:.28s cubic-bezier(.2,.8,.25,1);
+  width:min(660px,calc(100vw - 28px));max-height:calc(100vh - 40px);background:var(--surface);border-radius:18px;box-shadow:var(--sh2);display:flex;flex-direction:column;overflow:hidden}
+#modal-wrap.open #modal{transform:translate(-50%,-50%) scale(1);opacity:1}
+#modal.lg{width:min(920px,calc(100vw - 28px))}
+#modal.sm{width:min(440px,calc(100vw - 28px))}
+.modal-h{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:var(--surface2)}
+.modal-h h3{font-family:var(--fd);font-size:14px;font-weight:700;flex:1}
+.modal-b{padding:20px 22px;overflow-y:auto}
+.modal-f{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:9px;justify-content:flex-end;background:var(--surface2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg.full{grid-column:1/-1}
+.fg label{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.fg label em{color:var(--red);font-style:normal}
+.fg input,.fg select,.fg textarea{border:1px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;font-size:13px;transition:.15s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:0;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+.fg textarea{min-height:70px;resize:vertical;line-height:1.5}
+.fg .err{font-size:10.5px;color:var(--red-ink);font-weight:700;display:none}
+.fg.invalid input,.fg.invalid textarea{border-color:var(--red)}
+.fg.invalid .err{display:block}
+.radio-row{display:flex;gap:8px}
+.radio-row label{flex:1;display:flex;align-items:center;gap:7px;border:1px solid var(--line2);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+.radio-row label:has(input:checked){border-color:var(--blue2);background:var(--blue-tint);color:var(--blue)}
+.radio-row input{accent-color:var(--blue)}
+.check-line{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+.check-line input{width:16px;height:16px;accent-color:var(--amber)}
+#toasts{position:fixed;right:20px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:10px;max-width:min(400px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:11px;background:var(--blue-deep);color:#fff;border-radius:13px;padding:13px 15px;box-shadow:var(--sh2);
+  animation:tIn .35s cubic-bezier(.2,.8,.25,1);font-size:13px;font-weight:600;border-left:5px solid var(--sky)}
+.toast.success{border-left-color:#34D399}.toast.warn{border-left-color:#FBBF24}.toast.danger{border-left-color:#F87171}
+.toast .ic{flex:none}
+.toast.success .ic{color:#34D399}.toast.warn .ic{color:#FBBF24}.toast.danger .ic{color:#F87171}.toast.info .ic{color:#7DD3FC}
+.toast p{flex:1;line-height:1.4}
+.toast .ta{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:5px 11px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.toast .ta:hover{background:rgba(255,255,255,.25)}
+.toast .tx{border:0;background:none;color:rgba(255,255,255,.6);display:grid;place-items:center;padding:2px}
+.toast .tx:hover{color:#fff}
+.toast.out{animation:tOut .3s forwards}
+@keyframes tIn{from{transform:translateX(110%);opacity:0}}
+@keyframes tOut{to{transform:translateX(110%);opacity:0}}
+#print-root{display:none}
+/* ============================ RESPONSIVE ============================ */
+@media (max-width:1240px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+  .thead,.trow{grid-template-columns:30px 34px 46px 1fr 138px 128px 78px}
+  .tresp{display:none}
+  .order-grid{grid-template-columns:340px 1fr}
+  .year-strip{grid-template-columns:repeat(7,1fr)}
+}
+@media (max-width:980px){
+  #sidebar{transform:translateX(-104%);transition:transform .3s cubic-bezier(.2,.8,.25,1)}
+  #sidebar.open{transform:none}
+  #side-scrim.show{opacity:1;pointer-events:auto}
+  #main{margin-left:0}
+  .only-mobile{display:grid}
+  #tb-title p{display:none}
+  .hero-in{grid-template-columns:1fr}
+  .hero-right{border-left:0;padding-left:0;border-top:1px dashed var(--line2);padding-top:16px}
+  .order-grid{grid-template-columns:1fr}
+  .order-preview-pane{position:static}
+  .doc-sheet{max-height:none;padding:30px 24px}
+  .contacts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  #views{padding:16px 14px 34px}
+  #topbar{padding:0 12px;gap:9px}
+  #tb-title h1{font-size:12.5px}
+  #date-chip{display:none}
+  #search-wrap kbd{display:none}
+  .btn .btn-txt{display:none}
+  .btn-primary{padding:9px 11px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .g3,.g2{grid-template-columns:1fr}
+  .thead{display:none}
+  .trow{grid-template-columns:26px 1fr auto;grid-template-areas:"chk title acts" "chk meta acts";row-gap:6px;padding:13px 12px}
+  .trow .grip,.trow .tnum{display:none}
+  .trow .tchk{grid-area:chk}
+  .trow .ttitle{grid-area:title}
+  .trow .tdue{grid-area:meta;font-size:10.5px}
+  .trow .tstatus{grid-area:meta;justify-self:end}
+  .trow .tacts{grid-area:acts;flex-direction:column}
+  .tdue .rel{display:inline;margin-left:6px}
+  .ext-row{grid-template-columns:1fr auto;row-gap:6px}
+  .form-grid{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr 1fr}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .year-strip{grid-template-columns:repeat(4,1fr)}
+  #drawer{width:100%}
+  .filters-row .sel{flex:1;min-width:120px}
+  .res-count{width:100%;margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+/* ============================ PRINT ============================ */
+@media print{
+  body>*{display:none!important}
+  body{background:#fff}
+  #print-root{display:block!important}
+  #print-root .doc-sheet{box-shadow:none;border:0;max-height:none;overflow:visible;padding:0;font-size:12pt}
+  #print-root .ob{color:#000;background:none;border:0;font-family:inherit;font-size:inherit;letter-spacing:0}
+  #print-root .ov{background:none;font-weight:600}
+  @page{size:A4;margin:1.8cm}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ ICON SPRITE ============================ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-dot-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.8 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 12v4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11 18-5v12L3 13v-2Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-ul" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 8l5-5 5 5M12 3v12"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-shield-p" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 11.5h6M12 8.5v6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="19" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="19" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-vol-x" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-act" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.6.5-.6 1.2-.6 2.2H9c0-1 0-1.7-.6-2.2A6 6 0 0 1 12 3Z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8Z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><rect x="4" y="18" width="16" height="3.4" rx="1.2"/><path d="M12 2v1.4M4.9 4.9l1 1M19.1 4.9l-1 1"/></symbol>
+</svg>
+
+<div id="bg-aura" aria-hidden="true"></div>
+<aside id="sidebar" aria-label="Навігація"></aside>
+<div id="side-scrim" data-action="menu-close"></div>
+
+<main id="main">
+  <header id="topbar">
+    <button class="icon-btn only-mobile" data-action="menu" aria-label="Відкрити меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <div id="tb-title"><h1 id="tb-h"></h1><p id="tb-sub"></p></div>
+    <div id="search-wrap">
+      <svg class="ic sm"><use href="#i-search"/></svg>
+      <input id="global-search" type="text" placeholder="Пошук заходів…" autocomplete="off" aria-label="Пошук заходів">
+      <button id="search-x" data-action="search-clear" aria-label="Очистити пошук" hidden><svg class="ic sm"><use href="#i-x"/></svg></button>
+      <kbd>/</kbd>
+    </div>
+    <div id="tb-right">
+      <div id="date-chip"><span id="date-str"></span><span id="clock">--:--:--</span></div>
+      <button id="mute-btn" class="icon-btn" data-action="mute" aria-label="Звук"></button>
+      <button class="btn btn-primary" data-action="new-task"><svg class="ic sm"><use href="#i-plus"/></svg><span class="btn-txt">Нова задача</span></button>
+    </div>
+  </header>
+  <div id="views">
+    <section class="view" id="view-dashboard"></section>
+    <section class="view" id="view-tasks" hidden></section>
+    <section class="view" id="view-calendar" hidden></section>
+    <section class="view" id="view-shelter" hidden></section>
+    <section class="view" id="view-order" hidden></section>
+    <section class="view" id="view-docs" hidden></section>
+    <section class="view" id="view-alerts" hidden></section>
+  </div>
+  <footer id="foot">КЗ СОР «Шосткинський фаховий медичний коледж» · Робочий кабінет відповідального за цивільний захист · дані зберігаються локально у браузері</footer>
+</main>
+
+<div id="drawer-wrap"><div class="scrim" data-action="drawer-close"></div><aside id="drawer" role="dialog" aria-modal="true" aria-label="Деталі заходу"></aside></div>
+<div id="modal-wrap"><div class="scrim" data-action="modal-close"></div><div id="modal" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="print-root"></div>
+<input type="file" id="imp-file" accept="application/json,.json" hidden>
+<datalist id="roster"></datalist>
+
+<script>
+'use strict';
+/* ================================================================
+   РОБОЧИЙ КАБІНЕТ ЦЗ · КЗ СОР «Шосткинський фаховий медичний коледж»
+   Анікушин Роман Сергійович — начальник штабу ЦЗ
+================================================================ */
+const KEY='cz-cabinet-v3';
+const UOZ='sumyuoz.2vid@gmail.com';
+const COLLEGE='КЗ СОР «Шосткинський фаховий медичний коледж»';
+const COLLEGE_FULL='КОМУНАЛЬНИЙ ЗАКЛАД СУМСЬКОЇ ОБЛАСНОЇ РАДИ «ШОСТКИНСЬКИЙ ФАХОВИЙ МЕДИЧНИЙ КОЛЕДЖ»';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const ic=(n,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const pad=n=>String(n).padStart(2,'0');
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+const pd=iso=>{const[a,b,c]=iso.split('-').map(Number);return new Date(a,b-1,c)};
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtD=s=>{const d=pd(s);return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`};
+const daysTo=s=>Math.round((pd(s)-TODAY)/864e5);
+const nowISO=()=>{const d=new Date();return `${iso(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const MONTHS=['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
+const MONTHS_G=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const MONTHS_S=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const REC={once:'Разовий',monthly:'Щомісяця',quarterly:'Щокварталу',yearly:'Протягом року',custom:'За графіком'};
+const STATUS={
+  done:{l:'Виконано',c:'green',i:'check-c'},
+  progress:{l:'В роботі',c:'blue',i:'clock'},
+  planned:{l:'Заплановано',c:'slate',i:'dot-c'},
+  overdue:{l:'Прострочено',c:'red',i:'alert'}
+};
+const PLANS={work:{l:'План роботи відповідального',short:'План роботи',c:'teal'},main:{l:'План основних заходів ЦЗ',short:'Основні заходи',c:'blue'}};
+const SECTIONS=[
+  {id:'dashboard',label:'Огляд',icon:'dash',group:'Основне',title:'Оперативний огляд',sub:'Стан виконання планів цивільного захисту коледжу'},
+  {id:'tasks',label:'Плани заходів',icon:'list',group:'Основне',title:'Плани заходів ЦЗ · 2026',sub:'План роботи відповідального та План основних заходів'},
+  {id:'calendar',label:'Календар строків',icon:'cal',group:'Основне',title:'Календар строків',sub:'Контрольні дати та звітність за місяцями'},
+  {id:'shelter',label:'Укриття та готовність',icon:'shield-p',group:'Готовність',title:'Укриття та готовність',sub:'Найпростіше укриття · засоби пожежогасіння · запаси'},
+  {id:'alerts',label:'Оповіщення',icon:'siren',group:'Готовність',title:'Оповіщення та інструкції',sub:'Екстрені контакти · алгоритми дій · навчальний сигнал'},
+  {id:'order',label:'Наказ 2027',icon:'pen',group:'Документи',title:'Конструктор наказу · 2027',sub:'Проєкт наказу «Організація ЦЗ, пожежна безпека, укриття»'},
+  {id:'docs',label:'Документи',icon:'file',group:'Документи',title:'Документи',sub:'Накази, плани, пам’ятки та резервні копії'}
+];
+
+/* ================================ SEEDS ================================ */
+function seedTasks(){
+  const T=(id,plan,num,title,o={})=>({id,plan,num,title,desc:o.desc||'',resp:o.resp||['Анікушин Р.С.'],dueText:o.dt||'',due:o.due||null,dates:o.dates||[],rec:o.rec||'once',status:o.st||'planned',section:o.sec||null,tag:o.tag||null,ind:o.ind||'',notes:o.notes||'',updated:o.up||'2026-12-01T09:00'});
+  return [
+    T('w1','work','1','Підготувати проєкти наказів з цивільного захисту',{dt:'грудень 2025',st:'done',desc:'Проєкти наказів: про підсумки роботи з ЦЗ у 2025 році та завдання на 2026 рік; про організацію навчання з ЦЗ у 2026 році; про організацію цивільного захисту в коледжі; про проведення об’єктового тренування з питань ЦЗ.',up:'2025-12-22T10:00'}),
+    T('w2','work','2','Оформити журнали обліку занять із цивільного захисту',{dt:'січень 2026',due:'2026-01-31',st:'done'}),
+    T('w3','work','3','Скласти та затвердити розклад занять із цивільного захисту',{dt:'січень 2026',due:'2026-01-31',st:'done'}),
+    T('w4','work','4','Розробити та затвердити план заходів із ЦЗ на 2026 рік',{dt:'до 01.02.2026',due:'2026-02-01',st:'done'}),
+    T('w5','work','5','Провести засідання комісії з питань надзвичайних ситуацій',{dt:'лютий · травень · вересень · листопад',dates:['2026-02-20','2026-05-22','2026-09-18','2026-11-20'],rec:'custom',st:'done',resp:['Начальник ЦЗ'],notes:'Проведено 4 засідання, протоколи № 1–4. Останнє — 20.11.2026.'}),
+    T('w6','work','6','Моніторинг роботи із ЦЗ у 2025 році, визначення завдань на 2026 рік',{dt:'січень 2026',due:'2026-01-31',st:'done'}),
+    T('w7','work','7','Навчання працівників за програмою загальної підготовки з ЦЗ',{dt:'протягом року',rec:'yearly',st:'progress',resp:['Керівники груп з організації навчання ЦЗ'],desc:'Навчання за програмою загальної підготовки щодо дій у надзвичайних ситуаціях.'}),
+    T('w8','work','8','Організувати та провести об’єктове тренування з питань ЦЗ',{dt:'листопад 2026',due:'2026-11-30',st:'done',notes:'Тренування проведено 27.11.2026. Звіт із матеріалами подано до УОЗ 30.11.2026.'}),
+    T('w9','work','9','Організувати та провести День цивільного захисту',{dt:'квітень 2026',due:'2026-04-30',st:'done',notes:'Проведено 22.04.2026: відкриті уроки, тренування з евакуації, конкурс плакатів.'}),
+    T('w10','work','10','Подати інформацію в управління освіти облдержадміністрації',{dt:'до 06.01 · 21.04 · 16.06.2026',dates:['2026-01-06','2026-04-21','2026-06-16'],rec:'custom',st:'done',tag:'report',desc:'Хід виконання плану заходів із ЦЗ за І квартал 2026 року; звіт про проведення об’єктового тренування; хід виконання плану заходів за 2025 рік.'}),
+    T('w11','work','11','Удосконалити та доповнити куточок ЦЗ',{dt:'протягом року',rec:'yearly',st:'progress'}),
+    T('w12','work','12','Перевірка та оновлення документації з ЦЗ',{dt:'січень–лютий 2026',due:'2026-02-28',st:'done',desc:'Плани реагування, схеми оповіщення, функціональні обов’язки персоналу.'}),
+    T('w13','work','13','Перевірка готовності укриттів, забезпечення майном і запасами',{dt:'постійно, щоквартально',rec:'quarterly',st:'progress',resp:['Анікушин Р.С.','Мозгова Н.А.'],desc:'Вода, медикаменти, зв’язок, місця для сидіння. Перевірка готовності захисних споруд (укриттів).'}),
+    T('w14','work','14','Додаткові інструктажі щодо дій під час сигналу «Повітряна тривога»',{dt:'вересень, постійно',rec:'yearly',st:'progress',desc:'Інструктажі з працівниками та черговим персоналом: порядок швидкої евакуації до укриттів.'}),
+    T('w15','work','15','Бесіди зі студентами: вибухонебезпечні предмети, дії під час обстрілів',{dt:'протягом року, на початку семестрів',rec:'yearly',st:'progress',resp:['Анікушин Р.С.','Керівники груп']}),
+    T('w16','work','16','Актуалізація матеріалів куточка ЦЗ: мінна безпека, хімічна/радіаційна небезпека',{dt:'лютий, постійно',rec:'yearly',st:'done'}),
+    T('w17','work','17','Перевірка первинних засобів пожежогасіння та ЗІЗ в укриттях і на об’єкті',{dt:'щокварталу',rec:'quarterly',st:'progress',resp:['Анікушин Р.С.','Мозгова Н.А.']}),
+    T('m1','main','1','Уточнити плани реагування на НС, плани евакуації, схеми оповіщення',{dt:'до 20.04.2026',due:'2026-04-20',st:'done',resp:['Директор','Начальник штабу ЦЗ'],desc:'Доопрацювати відповідно до нормативно-правових актів та інструктивно-методичних документів. Про вжиті заходи інформувати управління охорони здоров’я.'}),
+    T('m2','main','2','Привести документацію з ЦЗ у відповідність до наказу ДСНС від 12.07.2016 № 335',{dt:'до 01.06.2026',due:'2026-06-01',st:'progress',resp:['Директор','Начальник штабу ЦЗ'],desc:'Примірний перелік документів з питань цивільного захисту, що розробляються суб’єктами господарювання.',notes:'Станом на 01.12.2026 оновлено 8 із 12 документів. Завершити до 15.12.2026.'}),
+    T('m3','main','3','Звіт про виконання плану заходів по попередженню НС за 2026 рік',{dt:'до 13.11.2026',due:'2026-11-13',st:'done',tag:'report',resp:['Начальник штабу ЦЗ'],notes:'Звіт подано 12.11.2026 до управління охорони здоров’я.'}),
+    T('m4','main','4','Просвітницька робота: дії при підозрі застосування вибухових пристроїв',{dt:'постійно',rec:'yearly',st:'progress',resp:['Начальник штабу ЦЗ']}),
+    T('m5','main','5','Просвітництво: небезпечні інфекційні захворювання та масові отруєння',{dt:'щомісяця',rec:'monthly',st:'progress',resp:['Начальник штабу ЦЗ'],desc:'Запобігання НС серед здобувачів освіти та працівників коледжу.'}),
+    T('m6','main','6.1','Просвітницька робота з питань ЦЗ в умовах воєнного стану',{dt:'до 24.12.2026',due:'2026-12-24',st:'progress',sec:'war',resp:['Адміністрація','Викладачі'],ind:'Проведено просвітницьку роботу з питань ЦЗ серед населення (виступи, публікації тощо).'}),
+    T('m7','main','6.2','Обізнаність про загрози повітряних нападів і заходи безпеки',{dt:'до 24.12.2026',due:'2026-12-24',st:'planned',sec:'war',resp:['Адміністрація','Викладачі'],ind:'Підвищено рівень обізнаності населення з особистої безпеки під час повітряних нападів (медіа, брошури тощо).'}),
+    T('m8','main','7','Оновити плани евакуації коледжу в умовах воєнного стану',{dt:'до 30.04.2026',due:'2026-04-30',st:'done',sec:'war',resp:['Директор','Начальник штабу ЦЗ']}),
+    T('m9','main','8','Утримання об’єктів фонду захисних споруд у постійній готовності',{dt:'постійно',rec:'yearly',st:'progress',sec:'improve',resp:['Заступник директора з АГР'],ind:'Забезпечено постійну готовність до використання за призначенням, цілодобовий і безперешкодний доступ.'}),
+    T('m10','main','9','Уточнити потреби в захисних спорудах для укриття здобувачів освіти та працівників',{dt:'до 15.04.2026',due:'2026-04-15',st:'done',sec:'improve',resp:['Заступник директора з АГР','Начальник штабу ЦЗ']}),
+    T('m11','main','10','Накопичення засобів радіаційного та хімічного захисту, ЗІЗ',{dt:'щомісяця',rec:'monthly',st:'progress',sec:'improve',resp:['Директор','Начальник штабу ЦЗ'],desc:'Відповідно до листа МОЗ України від 08.04.2022 № 26-04/7951/2-22.'}),
+    T('m12','main','12','Планові заходи попередження НС + звітність до управління охорони здоров’я',{dt:'до 03.04 · 03.07 · 05.10.2026 · 05.01.2027',dates:['2026-04-03','2026-07-03','2026-10-05','2027-01-05'],rec:'quarterly',st:'progress',sec:'training',tag:'report',resp:['Директор','Начальник штабу ЦЗ'],desc:'Спеціальні об’єктові навчання, тренування, протипожежні заходи. Звітна інформація з примірниками документальних матеріалів (протоколи, матеріали навчань).'}),
+    T('m13','main','13','Організація та проведення об’єктового тренування з питань ЦЗ',{dt:'за окремим планом',st:'done',sec:'training',resp:['Директор','Начальник штабу ЦЗ'],ind:'Проведено об’єктове тренування, відпрацьовано практичні навички особистої безпеки, користування засобами захисту, правила пожежної безпеки.'}),
+    T('m14','main','14','Навчання/тренування з евакуації здобувачів освіти та працівників',{dt:'до 01.06.2026',due:'2026-06-01',st:'done',sec:'training',resp:['Директор','Начальник штабу ЦЗ']}),
+    T('m15','main','15','Зміни до плану протипожежних заходів та підготовки до осінньо-зимових умов 2026–2027',{dt:'до 31.08.2026',due:'2026-08-31',st:'done',sec:'training',resp:['Заступник директора з АГР','Начальник штабу ЦЗ']}),
+    T('m16','main','16','Інформація щодо відомчих сил і засобів реагування на НС',{dt:'до 20.04 · 19.06 · 18.09 · 18.12.2026',dates:['2026-04-20','2026-06-19','2026-09-18','2026-12-18'],rec:'quarterly',st:'progress',sec:'training',tag:'report',resp:['Начальник штабу ЦЗ'],notes:'Останнє подання — 18.09.2026. Наступне — до 18.12.2026 (станом на 20.12.2026).'})
+  ];
+}
+function seedShelter(){
+  const I=(id,g,l,done)=>({id,g,l,done,at:done?'2026-12-04':null});
+  return {
+    lastInspection:'2026-12-04T10:30',
+    items:[
+      I('s1','Доступ та оповіщення','Цілодобовий безперешкодний доступ до укриття',true),
+      I('s2','Доступ та оповіщення','Покажчики руху до укриття актуальні',true),
+      I('s3','Доступ та оповіщення','Плани евакуації на кожному поверсі',true),
+      I('s4','Доступ та оповіщення','Сигнал «Повітряна тривога» доводиться до всіх приміщень',true),
+      I('s5','Доступ та оповіщення','Евакуаційні шляхи та виходи вільні',true),
+      I('s6','Життєзабезпечення','Освітлення та резервне освітлення справні',true),
+      I('s7','Життєзабезпечення','Вентиляція працює',true),
+      I('s8','Життєзабезпечення','Запас питної води (≥ 3 л на особу за добу)',true),
+      I('s9','Життєзабезпечення','Санвузли у робочому стані',true),
+      I('s10','Життєзабезпечення','Засоби зв’язку (телефон / рація)',false),
+      I('s11','Майно та запаси','Місця для сидіння в достатній кількості',true),
+      I('s12','Майно та запаси','Аптечки першої допомоги, терміни придатності',true),
+      I('s13','Майно та запаси','Первинні засоби пожежогасіння в укритті',false),
+      I('s14','Майно та запаси','Шанцевий інструмент',true),
+      I('s15','Майно та запаси','Засоби індивідуального захисту (респіратори)',false),
+      I('s16','Документація','Правила поведінки в укритті розміщено',true),
+      I('s17','Документація','Журнал обліку осіб, які прибувають до укриття',true),
+      I('s18','Документація','Інструктажі проведено, списки груп і табель актуальні',true)
+    ],
+    ext:[
+      {id:'e1',name:'ВП-5 № 1',place:'Навчальний корпус, 1 поверх',due:'2027-05',last:'2026-12-04'},
+      {id:'e2',name:'ВП-5 № 2',place:'Навчальний корпус, 2 поверх',due:'2027-05',last:'2026-12-04'},
+      {id:'e3',name:'ВП-5 № 3',place:'Найпростіше укриття',due:'2026-11',last:'2026-09-18'},
+      {id:'e4',name:'ВП-2 № 4',place:'Лабораторія доклінічних дисциплін',due:'2027-03',last:'2026-12-04'},
+      {id:'e5',name:'ВП-5 № 5',place:'Бібліотека',due:'2027-09',last:'2026-12-04'},
+      {id:'e6',name:'ВП-5 № 6',place:'Укриття, резервний вихід',due:'2027-06',last:'2026-12-04'}
+    ],
+    stock:[
+      {id:'resp',label:'Респіратори (ЗІЗ)',unit:'шт',count:42,norm:50,icon:'shield'},
+      {id:'med',label:'Аптечки першої допомоги',unit:'шт',count:6,norm:6,icon:'heart'},
+      {id:'light',label:'Резервні ліхтарі',unit:'шт',count:4,norm:4,icon:'lamp'},
+      {id:'water',label:'Питна вода',unit:'бутлі',count:12,norm:12,icon:'drop'}
+    ]
+  };
+}
+const ORDER_FIELDS=[
+  {k:'czPerson',g:'Керівництво та оповіщення',l:'Особа з питань цивільного захисту',s:'начальник штабу ЦЗ Анікушин Р.С.'},
+  {k:'alertMain',g:'Керівництво та оповіщення',l:'Відповідальний за оповіщення та зв’язок (101–104)',s:'черговий вахтер Лисенко В.В.'},
+  {k:'alertBackup',g:'Керівництво та оповіщення',l:'Дублер з оповіщення',s:'секретар Бондаренко Л.М.'},
+  {k:'evacLead',g:'Керівництво та оповіщення',l:'Керівник евакуації',s:'заступник директора з АГР Мозгова Н.А.'},
+  {k:'floor1',g:'Евакуація',l:'Відповідальний за евакуацію — 1 поверх',s:'завідувач відділення Ковальчук О.І.'},
+  {k:'floor2',g:'Евакуація',l:'Відповідальний за евакуацію — 2 поверх',s:'викладач Ткаченко І.В.'},
+  {k:'shelterMain',g:'Найпростіше укриття',l:'Утримання, технічний і санітарний стан укриття',s:'завідувач господарства Гриценко П.О.'},
+  {k:'shelterBackup',g:'Найпростіше укриття',l:'Дублер з утримання укриття',s:'робітник з обслуговування будівель Сидоренко М.П.'},
+  {k:'shelterCount1',g:'Найпростіше укриття',l:'Облік осіб у укритті — відповідальний 1',s:'бібліотекар Романенко С.В.'},
+  {k:'shelterCount2',g:'Найпростіше укриття',l:'Облік осіб у укритті — відповідальний 2',s:'викладач Павленко Д.О.'},
+  {k:'med1',g:'Найпростіше укриття',l:'Домедична допомога, аптечки — відповідальний 1',s:'сестра медична Савченко Т.М.'},
+  {k:'med2',g:'Найпростіше укриття',l:'Домедична допомога, аптечки — відповідальний 2',s:'викладач доклінічних дисциплін Мороз К.Л.'},
+  {k:'utilities',g:'Інженерні системи та цінності',l:'Аварійне відключення електро- та водопостачання',s:'завідувач господарства Гриценко П.О.'},
+  {k:'materials',g:'Інженерні системи та цінності',l:'Евакуація матеріальних цінностей, печаток, документації',s:'головний бухгалтер Петренко О.В.'},
+  {k:'dpdLead',g:'Добровільна пожежна дружина',l:'Начальник ДПД',s:'завідувач господарства Гриценко П.О.'},
+  {k:'dpd1',g:'Добровільна пожежна дружина',l:'Член ДПД — 1',s:'викладач Ткаченко І.В.'},
+  {k:'dpd2',g:'Добровільна пожежна дружина',l:'Член ДПД — 2',s:'електромонтер Сидоренко М.П.'},
+  {k:'dpd3',g:'Добровільна пожежна дружина',l:'Член ДПД — 3',s:'черговий вахтер Лисенко В.В.'},
+  {k:'hr',g:'Ознайомлення',l:'Секретар / інспектор з кадрів (ознайомлення під підпис)',s:'інспектор з кадрів Мельник О.С.'}
+];
+const ROSTER=['начальник штабу ЦЗ Анікушин Р.С.','заступник директора з АГР Мозгова Н.А.','завідувач відділення Ковальчук О.І.','викладач Ткаченко І.В.','секретар Бондаренко Л.М.','завідувач господарства Гриценко П.О.','робітник з обслуговування будівель Сидоренко М.П.','сестра медична Савченко Т.М.','черговий вахтер Лисенко В.В.','інспектор з кадрів Мельник О.С.','бібліотекар Романенко С.В.','викладач Павленко Д.О.','головний бухгалтер Петренко О.В.','викладач доклінічних дисциплін Мороз К.Л.'];
+function seedState(){
+  return {
+    v:3, tasks:seedTasks(), shelter:seedShelter(),
+    order:{orderDate:'',orderNum:'',czPerson:'начальник штабу ЦЗ Анікушин Р.С.',evacLead:'заступник директора з АГР Мозгова Н.А.',alertMain:'',alertBackup:'',floor1:'',floor2:'',shelterMain:'',shelterBackup:'',shelterCount1:'',shelterCount2:'',med1:'',med2:'',utilities:'',materials:'',dpdLead:'',dpd1:'',dpd2:'',dpd3:'',hr:''},
+    views:[
+      {id:'all',name:'Усі заходи',builtin:true,f:{},sort:'manual'},
+      {id:'overdue',name:'Прострочені',builtin:true,f:{status:'overdue'},sort:'due'},
+      {id:'dec',name:'Грудень',builtin:true,f:{month:12},sort:'due'},
+      {id:'reports',name:'Звітність',builtin:true,f:{tag:true},sort:'due'},
+      {id:'periodic',name:'Періодичні',builtin:true,f:{periodic:true},sort:'manual'}
+    ],
+    activity:[
+      {ts:'2026-12-07T16:40',text:'Розпочато підготовку проєкту наказу «Організація ЦЗ — 2027»',type:'info',icon:'pen'},
+      {ts:'2026-12-04T10:30',text:'Перевірено укриття та засоби пожежогасіння. ВП-5 № 3 — на перезарядку',type:'warn',icon:'flame'},
+      {ts:'2026-12-02T09:15',text:'Оновлено схеми оповіщення та списки відповідальних осіб',type:'info',icon:'bell'},
+      {ts:'2026-11-30T14:00',text:'Звіт про об’єктове тренування подано до управління охорони здоров’я',type:'success',icon:'mail'},
+      {ts:'2026-11-27T12:00',text:'Проведено об’єктове тренування з питань цивільного захисту',type:'success',icon:'check-c'},
+      {ts:'2026-11-20T15:30',text:'Засідання комісії з питань НС (листопад), протокол № 4',type:'info',icon:'users'},
+      {ts:'2026-11-12T11:00',text:'Подано звіт про виконання плану заходів за 2026 рік',type:'success',icon:'mail'}
+    ],
+    prefs:{sound:true}
+  };
+}
+
+/* ================================ STATE ================================ */
+let state;
+try{const raw=localStorage.getItem(KEY);const p=raw?JSON.parse(raw):null;state=(p&&p.v===3&&Array.isArray(p.tasks))?p:seedState();}catch(e){state=seedState();}
+const ui={view:'dashboard',filters:{plan:'all',status:'all',resp:'all',q:'',tag:false,periodic:false,month:null},sort:'manual',selected:new Set(),calFilter:'all',actAll:false,drawerTask:null,lastTouch:null,undo:null,algo:new Set(),algoDone:false,orderHL:true};
+let saveT=null;
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{
+    try{localStorage.setItem(KEY,JSON.stringify(state));
+      const el=$('#save-ind');if(el){const d=new Date();el.textContent=`Збережено ${pad(d.getHours())}:${pad(d.getMinutes())}`;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200);}
+    }catch(e){toast('Не вдалося зберегти дані локально','warn');}
+  },250);
+}
+function addActivity(text,type='info',icon='act'){state.activity.unshift({ts:nowISO(),text,type,icon});state.activity=state.activity.slice(0,60);save();}
+
+/* ============================ DERIVED ============================ */
+const tDates=t=>t.dates&&t.dates.length?t.dates:(t.due?[t.due]:[]);
+function nextDue(t){const f=tDates(t).filter(d=>daysTo(d)>=0).sort();return f[0]||null;}
+function lastDate(t){const a=tDates(t).slice().sort();return a[a.length-1]||null;}
+function effStatus(t){if(t.status!=='done'){const ds=tDates(t);if(ds.length&&ds.every(d=>daysTo(d)<0))return 'overdue';}return t.status;}
+function statusPill(t,click=true){const s=effStatus(t),m=STATUS[s];
+  return click?`<button class="pill ${m.c}" data-action="status-cycle" data-id="${t.id}" title="Змінити статус">${ic(m.i)}${m.l}</button>`:`<span class="pill ${m.c}">${ic(m.i)}${m.l}</span>`;}
+function relChip(t){
+  const s=effStatus(t);
+  if(s==='done')return `<span class="rel good">виконано ✓</span>`;
+  const nd=nextDue(t);
+  if(nd){const d=daysTo(nd);return `<span class="rel ${d<=7?'warn':'ok'}">${d===0?'сьогодні':'через '+d+' дн.'}</span>`;}
+  if(s==='overdue'){const ld=lastDate(t);return `<span class="rel bad">прострочено ${ld?Math.abs(daysTo(ld))+' дн.':''}</span>`;}
+  return `<span class="rel ok">${REC[t.rec]||''}</span>`;
+}
+function stats(){
+  const t=state.tasks;const c={done:0,progress:0,planned:0,overdue:0};
+  t.forEach(x=>c[effStatus(x)]++);
+  return {total:t.length,...c,percent:t.length?Math.round(c.done/t.length*100):0,periodic:t.filter(x=>['monthly','quarterly','yearly'].includes(x.rec)).length};
+}
+function shelterPct(){const it=state.shelter.items;return it.length?Math.round(it.filter(i=>i.done).length/it.length*100):0;}
+function orderFilled(){return ORDER_FIELDS.filter(f=>(state.order[f.k]||'').trim()).length;}
+function upcoming(){return state.tasks.filter(t=>t.status!=='done'&&nextDue(t)).sort((a,b)=>nextDue(a)<nextDue(b)?-1:1);}
+function mailto(t){
+  const subj=encodeURIComponent(`ЦЗ · ${t.title} — ${COLLEGE}`);
+  const body=encodeURIComponent(`Управління охорони здоров’я Сумської облдержадміністрації\n\nЗахід: ${t.title}\nСтрок: ${t.dueText}\nПлан: ${PLANS[t.plan].l}\n\nНачальник штабу ЦЗ\nАнікушин Роман Сергійович\n${COLLEGE}`);
+  return `mailto:${UOZ}?subject=${subj}&body=${body}`;
+}
+
+/* ============================ SIDEBAR / ROUTER ============================ */
+function renderSidebar(){
+  const groups=[...new Set(SECTIONS.map(s=>s.group))];
+  $('#sidebar').innerHTML=`
+    <div class="hazard"></div>
+    <div class="side-logo">
+      <div class="logo-shield">${ic('shield-p')}</div>
+      <div><b>ЦЗ · Кабінет</b><span>Шосткинський ФМК</span></div>
+    </div>
+    <nav class="side-nav">
+      ${groups.map(g=>`<div class="nav-group">${g}</div>${SECTIONS.filter(s=>s.group===g).map(s=>`
+        <button class="nav-btn" data-action="nav" data-view="${s.id}" id="nav-${s.id}">
+          ${ic(s.icon)}<span>${s.label}</span><span class="nav-badge" id="badge-${s.id}" hidden></span>
+        </button>`).join('')}`).join('')}
+    </nav>
+    <div class="side-officer">
+      <div class="row">
+        <div class="avatar">РА</div>
+        <div><b>Анікушин Р. С.</b><small>Начальник штабу ЦЗ<br>відповідальний за цивільний захист</small></div>
+      </div>
+    </div>
+    <div class="side-foot"><span class="live-dot"></span><span id="save-ind">Автозбереження · локально</span></div>`;
+  updateBadges();
+}
+function updateBadges(){
+  const s=stats();
+  const set=(id,val,show=true)=>{const el=$('#badge-'+id);if(!el)return;el.hidden=!show;el.textContent=val;};
+  set('tasks',s.total);set('shelter',shelterPct()+'%');set('order',orderFilled()+'/'+ORDER_FIELDS.length);
+  const tb=$('#nav-tasks .nav-badge');
+  if(tb&&s.overdue>0){tb.outerHTML=`<span class="nav-badge" id="badge-tasks">${s.total}</span><span class="nav-dot" title="Прострочені заходи"></span>`;}
+}
+const RENDER={dashboard:renderDashboard,tasks:renderTasks,calendar:renderCalendar,shelter:renderShelter,order:renderOrder,docs:renderDocs,alerts:renderAlerts};
+function navigate(id,push=true){
+  if(!RENDER[id])id='dashboard';
+  if(siren.active&&id!=='alerts')stopSiren();
+  ui.view=id;
+  SECTIONS.forEach(s=>{const sec=$('#view-'+s.id);sec.hidden=s.id!==id;});
+  $$('.nav-btn').forEach(b=>b.classList.toggle('on',b.dataset.view===id));
+  const meta=SECTIONS.find(s=>s.id===id);
+  $('#tb-h').textContent=meta.title;$('#tb-sub').textContent=meta.sub;
+  RENDER[id]();
+  if(push&&location.hash!=='#/'+id)history.replaceState(null,'','#/'+id);
+  closeMenu();window.scrollTo({top:0});
+  updateBadges();
+}
+function rerender(){RENDER[ui.view]();updateBadges();if(ui.drawerTask)renderDrawer(ui.drawerTask);}
+function closeMenu(){$('#sidebar').classList.remove('open');$('#side-scrim').classList.remove('show');}
+
+/* ============================ ANIMATION HELPERS ============================ */
+function postRender(root){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    root.querySelectorAll('.dseg').forEach(c=>{const len=+c.dataset.len,C=+c.dataset.c;c.setAttribute('stroke-dasharray',`${len} ${C-len}`);});
+    root.querySelectorAll('.bar').forEach(b=>{b.style.height=b.dataset.h+'%';});
+    root.querySelectorAll('[data-count]').forEach(countUp);
+    root.querySelectorAll('.pbar i[data-w]').forEach(i=>{i.style.width=i.dataset.w+'%';});
+  }));
+}
+function countUp(el){
+  const to=+el.dataset.count,t0=performance.now(),dur=700;
+  const step=n=>{const p=Math.min(1,(n-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+function donut(segs,size=172,stroke=21){
+  const total=segs.reduce((a,s)=>a+s.value,0)||1;
+  const r=(size-stroke)/2,C=2*Math.PI*r,c=size/2;let acc=0;
+  const circles=segs.filter(s=>s.value>0).map((s,i)=>{
+    const frac=s.value/total,len=Math.max(0.5,frac*C-3);
+    const el=`<circle class="dseg" cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="0 ${C}" stroke-dashoffset="${-acc}" data-len="${len}" data-c="${C}" transform="rotate(-90 ${c} ${c})" style="transition-delay:${i*110}ms"/>`;
+    acc+=frac*C;return el;
+  }).join('');
+  return `<svg viewBox="0 0 ${size} ${size}"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="#EFEDE4" stroke-width="${stroke}"/>${circles}</svg>`;
+}
+
+/* ============================ VIEW: DASHBOARD ============================ */
+function renderDashboard(){
+  const s=stats(),up=upcoming(),next=up[0];
+  const yStart=new Date(2026,0,1),yEnd=new Date(2027,0,1);
+  const yp=Math.max(0,Math.min(100,Math.round((TODAY-yStart)/(yEnd-yStart)*100)));
+  const dateLong=TODAY.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const segs=[{value:s.done,color:'#059669',label:'Виконано',k:'done'},{value:s.progress,color:'#2563EB',label:'В роботі',k:'progress'},{value:s.planned,color:'#94A3B8',label:'Заплановано',k:'planned'},{value:s.overdue,color:'#DC2626',label:'Прострочено',k:'overdue'}];
+  const months=[];for(let m=0;m<12;m++)months.push({y:2026,m});months.push({y:2027,m:0});
+  const evCounts=months.map(({y,m})=>state.tasks.reduce((a,t)=>a+tDates(t).filter(d=>{const dd=pd(d);return dd.getFullYear()===y&&dd.getMonth()===m;}).length,0));
+  const maxC=Math.max(...evCounts,1);
+  const nowYM=`${TODAY.getFullYear()}-${TODAY.getMonth()}`;
+  const act=ui.actAll?state.activity:state.activity.slice(0,6);
+  const reports=state.tasks.filter(t=>t.tag==='report');
+  const sp=shelterPct();
+  const kpi=(cls,icon,lbl,val,sub)=>`<div class="card kpi ${cls} rv"><div class="top"><span class="lbl">${lbl}</span><span class="chi ${icon[1]}">${ic(icon[0],'sm')}</span></div><div class="num" data-count="${val}">0</div><small>${sub}</small></div>`;
+  $('#view-dashboard').innerHTML=`
+  <div class="grid" style="gap:16px">
+    <div class="card hero rv" style="--d:0ms">
+      <div class="hazard"></div>
+      <div class="hero-in">
+        <div>
+          <div class="hero-eyebrow">${COLLEGE} · м. Шостка</div>
+          <h2>Робочий кабінет<br>цивільного захисту</h2>
+          <div class="hero-officer">
+            <div class="avatar">РА</div>
+            <div><b>Анікушин Роман Сергійович</b>
+              <div class="chips"><span class="pill blue">${ic('shield')}Начальник штабу ЦЗ</span><span class="pill orange">${ic('flag')}Відповідальний за ЦЗ</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hr-date">Сьогодні<b>${dateLong}</b></div>
+          ${next?`<div class="hr-next">
+            <small>Найближчий контрольний строк</small>
+            <div class="cd"><b data-count="${daysTo(nextDue(next))}">0</b><span>${daysTo(nextDue(next))===0?'сьогодні':'днів · '+fmtD(nextDue(next))}</span></div>
+            <p>${esc(next.title)}</p>
+          </div>`:`<div class="hr-next"><small>Контрольні строки</small><p style="margin-top:6px;font-weight:700;color:var(--green-ink)">Усі строки закриті ✓</p></div>`}
+          <div class="hr-year"><small><span>2026 рік</span><span>${yp}% минуло</span></small><div class="pbar orange"><i data-w="${yp}" style="width:0"></i></div></div>
+        </div>
+      </div>
+    </div>
+    ${s.overdue>0?`<div class="alert-strip rv" style="--d:60ms">${ic('alert')}<span>Прострочено заходів: <b>${s.overdue}</b>. Потребує невідкладної уваги.</span><span style="flex:1"></span><button class="btn sm btn-danger" data-action="goto-overdue">Переглянути ${ic('arrow','sm')}</button></div>`:''}
+    <div class="kpis">
+      ${kpi('c-blue',['list','blue'],'Всього заходів',s.total,'у двох планах на 2026 рік')}
+      ${kpi('c-green',['check-c','green'],'Виконано',s.done,s.percent+'% плану')}
+      ${kpi('c-sky',['clock','sky'],'В роботі',s.progress,'поточне виконання')}
+      ${kpi('c-red',['alert','red'],'Прострочено',s.overdue,s.overdue?'потрібні дії':'все у строках')}
+      ${kpi('c-teal',['rotate','teal'],'Періодичні',s.periodic,'постійний контроль')}
+    </div>
+    <div class="grid g3" style="grid-template-columns:1fr 1.6fr">
+      <div class="card rv" style="--d:120ms">
+        <div class="card-h"><span class="chi green">${ic('act','sm')}</span><div><h3>Стан виконання</h3><p>обидва плани · 2026</p></div></div>
+        <div class="donut-wrap">
+          <div class="donut-box">${donut(segs)}<div class="donut-center"><div><b data-count="${s.percent}">0</b><small>% виконано</small></div></div></div>
+          <div class="legend">${segs.map(x=>`<button data-action="legend" data-s="${x.k}"><span class="dot" style="background:${x.color}"></span>${x.label}<b>${x.value}</b></button>`).join('')}</div>
+        </div>
+      </div>
+      <div class="card rv" style="--d:170ms">
+        <div class="card-h"><span class="chi orange">${ic('cal','sm')}</span><div><h3>Календарне навантаження</h3><p>кількість контрольних строків за місяцями · натисніть місяць</p></div></div>
+        <div class="bars">
+          ${months.map((mo,i)=>{const q=mo.y===2027?'bq5':'bq'+(Math.floor(mo.m/3)+1);const now=`${mo.y}-${mo.m}`===nowYM;
+            return `<div class="bar-col ${now?'now':''}" data-action="bar-jump" data-ym="${mo.y}-${pad(mo.m+1)}" title="${MONTHS[mo.m]} ${mo.y}: ${evCounts[i]} строків">
+              <span class="bar-val">${evCounts[i]||''}</span><div class="bar ${q}" data-h="${Math.round(evCounts[i]/maxC*100)}"></div>
+              <span class="bar-lab">${MONTHS_S[mo.m]}${mo.y===2027?' ’27':''}</span></div>`;}).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="card rv" style="--d:220ms">
+        <div class="card-h"><span class="chi sky">${ic('clock','sm')}</span><div><h3>Найближчі строки</h3><p>невиконані заходи з датами</p></div><span class="spacer"></span><button class="btn sm btn-ghost" data-action="goto" data-view="calendar">Усі ${ic('arrow','sm')}</button></div>
+        <div class="mini-list">
+          ${up.slice(0,5).map(t=>{const nd=nextDue(t),d=daysTo(nd);return `<button class="mini-item" data-action="task-open" data-id="${t.id}">
+            <span class="dt">${fmtD(nd).slice(0,5)}</span><span class="tt">${esc(t.title)}</span><span class="dd ${d<=7?'warn':''}">${d===0?'сьогодні':d+' дн.'}</span></button>`;}).join('')||'<p style="color:var(--muted);font-size:12.5px;padding:8px">Немає найближчих строків.</p>'}
+        </div>
+      </div>
+      <div class="card rv" style="--d:270ms">
+        <div class="card-h"><span class="chi amber">${ic('mail','sm')}</span><div><h3>Звітність до УОЗ</h3><p>управління охорони здоров’я Сумської ОДА</p></div></div>
+        <div class="mini-list">
+          ${reports.map(t=>{const nd=nextDue(t),ld=lastDate(t);const done=t.status==='done';
+            return `<div class="mini-item" style="cursor:default">
+              <span class="dt" style="${done?'background:var(--green-tint);color:var(--green-ink)':''}">${nd?fmtD(nd).slice(0,5):(ld?fmtD(ld).slice(0,5):'—')}</span>
+              <button class="tt" style="border:0;background:none;text-align:left;cursor:pointer;font-family:inherit" data-action="task-open" data-id="${t.id}">${esc(t.title)}</button>
+              ${done?`<span class="pill green" style="flex:none">${ic('check')}подано</span>`:`<a class="btn sm btn-accent" style="flex:none" href="${mailto(t)}" title="Підготувати лист до ${UOZ}">${ic('mail','sm')}</a>`}
+            </div>`;}).join('')}
+        </div>
+        <p style="font-size:10.5px;color:var(--muted);margin-top:10px">${ic('info','sm')} Листи надсилаються на <span class="mono">${UOZ}</span></p>
+      </div>
+      <div class="card rv" style="--d:320ms">
+        <div class="card-h"><span class="chi blue">${ic('act','sm')}</span><div><h3>Журнал подій</h3><p>останні записи кабінету</p></div><span class="spacer"></span><button class="btn sm btn-ghost" data-action="act-expand">${ui.actAll?'Згорнути':'Усі'}</button></div>
+        <div style="${ui.actAll?'max-height:340px;overflow-y:auto':''}">
+          ${act.map(a=>{const c={success:'green',warn:'amber',info:'sky',danger:'red'}[a.type]||'sky';
+            return `<div class="act-item"><span class="ai chi ${c}">${ic(a.icon)}</span><div><p>${esc(a.text)}</p><time>${a.ts.replace('T',' · ')}</time></div></div>`;}).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="grid g3">
+      <div class="card rv" style="--d:370ms">
+        <div class="card-h"><span class="chi teal">${ic('shield-p','sm')}</span><div><h3>Готовність укриття</h3><p>найпростіше укриття · IV квартал</p></div></div>
+        <div class="donut-wrap">
+          <div class="donut-box" style="width:110px;height:110px">${donut([{value:sp,color:'#0D9488'},{value:100-sp,color:'#E4E1D5'}],110,15)}<div class="donut-center"><div><b style="font-size:19px" data-count="${sp}">0</b><small>%</small></div></div></div>
+          <div style="flex:1;min-width:130px">
+            <p style="font-size:12px;color:var(--muted);line-height:1.5">Остання перевірка:<br><b class="mono" style="color:var(--ink)">${state.shelter.lastInspection?state.shelter.lastInspection.replace('T',' · '):'—'}</b></p>
+            <button class="btn sm btn-accent" style="margin-top:10px" data-action="goto" data-view="shelter">До перевірки ${ic('arrow','sm')}</button>
+          </div>
+        </div>
+      </div>
+      <div class="card rv" style="--d:420ms">
+        <div class="card-h"><span class="chi orange">${ic('pen','sm')}</span><div><h3>Наказ «Організація ЦЗ — 2027»</h3><p>конструктор проєкту наказу</p></div></div>
+        <p style="font-size:12.5px;color:var(--ink2);line-height:1.55">Призначення відповідальних осіб, розподіл обов’язків, ДПД та утримання укриття.</p>
+        <div class="hr-year" style="margin-top:12px"><small><span>Заповнено полів</span><span>${orderFilled()} / ${ORDER_FIELDS.length}</span></small>
+        <div class="pbar"><i data-w="${Math.round(orderFilled()/ORDER_FIELDS.length*100)}" style="width:0"></i></div></div>
+        <button class="btn sm btn-primary" style="margin-top:12px" data-action="goto" data-view="order">Продовжити підготовку ${ic('arrow','sm')}</button>
+      </div>
+      <div class="card rv" style="--d:470ms">
+        <div class="card-h"><span class="chi blue">${ic('play','sm')}</span><div><h3>Швидкі дії</h3><p>типові операції кабінету</p></div></div>
+        <div class="quick-grid">
+          <button class="quick" data-action="new-task">${ic('plus')}<b>Нова задача</b><small>додати до плану</small></button>
+          <button class="quick" data-action="goto" data-view="shelter">${ic('shield-p')}<b>Перевірити укриття</b><small>чек-лист готовності</small></button>
+          <button class="quick" data-action="goto" data-view="alerts">${ic('siren')}<b>Відпрацювати сигнал</b><small>алгоритм тривоги</small></button>
+          <button class="quick" data-action="goto" data-view="docs">${ic('dl')}<b>Завантажити плани</b><small>.doc для друку</small></button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  postRender($('#view-dashboard'));
+}
+
+/* ============================ VIEW: TASKS ============================ */
+function filteredTasks(){
+  const f=ui.filters;
+  let list=state.tasks.filter(t=>{
+    if(f.plan!=='all'&&t.plan!==f.plan)return false;
+    if(f.status!=='all'&&effStatus(t)!==f.status)return false;
+    if(f.resp!=='all'&&!t.resp.includes(f.resp))return false;
+    if(f.tag&&t.tag!=='report')return false;
+    if(f.periodic&&!['monthly','quarterly','yearly'].includes(t.rec))return false;
+    if(f.month&&!tDates(t).some(d=>{const dd=pd(d);return dd.getMonth()+1===f.month&&dd.getFullYear()===2026;}))return false;
+    if(f.q){const q=f.q.toLowerCase();if(!(t.title+' '+t.desc+' '+t.resp.join(' ')+' '+t.dueText+' '+t.notes).toLowerCase().includes(q))return false;}
+    return true;
+  });
+  const so={overdue:0,progress:1,planned:2,done:3};
+  if(ui.sort==='due')list.sort((a,b)=>(nextDue(a)||a.due||'9999')<(nextDue(b)||b.due||'9999')?-1:1);
+  else if(ui.sort==='status')list.sort((a,b)=>so[effStatus(a)]-so[effStatus(b)]);
+  else if(ui.sort==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'uk'));
+  return list;
+}
+function filtersActive(){const f=ui.filters;return f.plan!=='all'||f.status!=='all'||f.resp!=='all'||f.q||f.tag||f.periodic||f.month;}
+function viewMatches(v){return JSON.stringify(v.f||{})===JSON.stringify(Object.fromEntries(Object.entries(ui.filters).filter(([k,val])=>val&&val!=='all')))&&v.sort===ui.sort;}
+function renderTasks(){
+  const list=filteredTasks();
+  const resps=[...new Set(state.tasks.flatMap(t=>t.resp))].sort((a,b)=>a.localeCompare(b,'uk'));
+  const selVisible=list.filter(t=>ui.selected.has(t.id)).length;
+  const allSel=list.length>0&&selVisible===list.length;
+  const manual=ui.sort==='manual';
+  $('#view-tasks').innerHTML=`
+  <div class="toolbar">
+    <div class="chips-row">
+      ${state.views.map(v=>`<button class="vchip ${viewMatches(v)?'on':''}" data-action="view-apply" data-id="${v.id}">${esc(v.name)}${v.builtin?'':`<span class="vx" data-action="view-del" data-id="${v.id}" title="Видалити вигляд">${ic('x','sm')}</span>`}</button>`).join('')}
+      <button class="vchip" data-action="view-save" title="Зберегти поточні фільтри як вигляд">${ic('save','sm')} Зберегти вигляд</button>
+    </div>
+    <div class="filters-row">
+      <select class="sel" data-filter="plan" aria-label="План">
+        <option value="all" ${ui.filters.plan==='all'?'selected':''}>Обидва плани</option>
+        <option value="work" ${ui.filters.plan==='work'?'selected':''}>План роботи (17)</option>
+        <option value="main" ${ui.filters.plan==='main'?'selected':''}>Основні заходи (16)</option>
+      </select>
+      <select class="sel" data-filter="status" aria-label="Статус">
+        <option value="all">Будь-який статус</option>
+        ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${ui.filters.status===k?'selected':''}>${v.l}</option>`).join('')}
+      </select>
+      <select class="sel" data-filter="resp" aria-label="Відповідальний">
+        <option value="all">Усі відповідальні</option>
+        ${resps.map(r=>`<option value="${esc(r)}" ${ui.filters.resp===r?'selected':''}>${esc(r)}</option>`).join('')}
+      </select>
+      <select class="sel" data-filter="sort" aria-label="Сортування">
+        <option value="manual" ${ui.sort==='manual'?'selected':''}>За планом (вручну)</option>
+        <option value="due" ${ui.sort==='due'?'selected':''}>За строком</option>
+        <option value="status" ${ui.sort==='status'?'selected':''}>За статусом</option>
+        <option value="title" ${ui.sort==='title'?'selected':''}>За назвою</option>
+      </select>
+      ${ui.filters.q?`<span class="qchip">${ic('search','sm')} «${esc(ui.filters.q)}» <button data-action="search-clear">${ic('x','sm')}</button></span>`:''}
+      ${filtersActive()?`<button class="btn sm btn-ghost" data-action="filters-reset">${ic('rotate','sm')} Скинути</button>`:''}
+      <span class="res-count">Показано <b class="mono">${list.length}</b> із ${state.tasks.length}${manual?' · перетягуйте рядки для порядку':''}</span>
+      <button class="btn sm" data-action="export-plan" title="Експорт поточної вибірки у Word">${ic('dl','sm')} .doc</button>
+    </div>
+  </div>
+  ${ui.selected.size?`<div class="bulkbar">
+    ${ic('check-c')}<b>Обрано: ${ui.selected.size}</b><span style="flex:1"></span>
+    <button class="btn sm" data-action="bulk-done">${ic('check','sm')} Виконано</button>
+    <button class="btn sm" data-action="bulk-progress">${ic('clock','sm')} В роботу</button>
+    <button class="btn sm danger" data-action="bulk-del">${ic('trash','sm')} Видалити</button>
+    <button class="btn sm" data-action="bulk-clear">${ic('x','sm')}</button>
+  </div>`:''}
+  <div class="tlist" id="tlist">
+    <div class="thead">
+      <span></span><span><input type="checkbox" id="select-all" ${allSel?'checked':''} aria-label="Обрати всі"></span>
+      <span>№</span><span>Захід</span><span>Відповідальні</span><span>Строк</span><span>Статус</span><span></span>
+    </div>
+    ${list.map(t=>{
+      const nd=nextDue(t),ld=lastDate(t);
+      const dueMain=t.rec!=='once'&&t.rec!=='custom'&&!nd?REC[t.rec]:(nd?fmtD(nd):(ld?fmtD(ld):t.dueText));
+      return `<div class="trow ${ui.selected.has(t.id)?'sel':''} ${ui.lastTouch===t.id?'flash':''}" data-task="${t.id}" draggable="${manual}">
+        <span class="grip" title="${manual?'Перетягнути для зміни порядку':'Доступно при сортуванні «За планом»'}">${ic('grip','sm')}</span>
+        <span class="tchk"><input type="checkbox" data-select="${t.id}" ${ui.selected.has(t.id)?'checked':''} aria-label="Обрати захід"></span>
+        <span class="tnum"><span class="pd ${t.plan}" title="${PLANS[t.plan].l}"></span>${t.num}</span>
+        <span class="ttitle">${esc(t.title)}
+          <span class="sub">${t.tag==='report'?`<span class="tag" style="color:var(--amber-ink)">${ic('mail')}звітність</span>`:''}${t.rec!=='once'?`<span class="tag">${ic('rotate')}${REC[t.rec]}</span>`:''}</span>
+        </span>
+        <span class="tresp">${t.resp.map(esc).join('<br>')}</span>
+        <span class="tdue">${esc(dueMain)}${relChip(t)}</span>
+        <span class="tstatus">${statusPill(t)}</span>
+        <span class="tacts">
+          <button data-action="task-edit" data-id="${t.id}" title="Редагувати">${ic('pen','sm')}</button>
+          <button class="del" data-action="task-del" data-id="${t.id}" title="Видалити">${ic('trash','sm')}</button>
+        </span>
+      </div>`;}).join('')}
+    ${list.length?'':`<div class="empty">${ic('search')}<b>Нічого не знайдено</b><p>Спробуйте змінити фільтри або пошуковий запит.</p><button class="btn sm" style="margin-top:12px" data-action="filters-reset">${ic('rotate','sm')} Скинути фільтри</button></div>`}
+  </div>`;
+  const sa=$('#select-all');if(sa)sa.indeterminate=selVisible>0&&!allSel;
+  ui.lastTouch=null;
+  bindDrag();
+}
+function bindDrag(){
+  const list=$('#tlist');if(!list)return;
+  let dragId=null;
+  list.addEventListener('dragstart',e=>{
+    const row=e.target.closest('.trow');if(!row)return;
+    if(ui.sort!=='manual'){e.preventDefault();return;}
+    dragId=row.dataset.task;row.classList.add('dragging');
+    e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId);}catch(_){}
+  });
+  list.addEventListener('dragover',e=>{
+    if(!dragId)return;e.preventDefault();
+    const row=e.target.closest('.trow');if(!row||row.dataset.task===dragId)return;
+    $$('.trow').forEach(r=>r.classList.remove('drop-above','drop-below'));
+    const rect=row.getBoundingClientRect();
+    row.classList.add(e.clientY<rect.top+rect.height/2?'drop-above':'drop-below');
+  });
+  list.addEventListener('drop',e=>{
+    if(!dragId)return;e.preventDefault();
+    const row=e.target.closest('.trow');if(!row||row.dataset.task===dragId)return;
+    const targetId=row.dataset.task;
+    const rect=row.getBoundingClientRect();const before=e.clientY<rect.top+rect.height/2;
+    const arr=state.tasks;const from=arr.findIndex(t=>t.id===dragId);const[moved]=arr.splice(from,1);
+    let to=arr.findIndex(t=>t.id===targetId);if(!before)to++;
+    arr.splice(to,0,moved);
+    save();renderTasks();
+  });
+  list.addEventListener('dragend',()=>{dragId=null;$$('.trow').forEach(r=>r.classList.remove('dragging','drop-above','drop-below'));});
+}
+
+/* ============================ VIEW: CALENDAR ============================ */
+function calEvents(){
+  const ev=[];
+  state.tasks.forEach(t=>tDates(t).forEach(d=>{
+    const dd=pd(d);
+    if(dd.getFullYear()===2026||(dd.getFullYear()===2027&&dd.getMonth()===0))ev.push({d,t});
+  }));
+  return ev.sort((a,b)=>a.d<b.d?-1:1);
+}
+function renderCalendar(){
+  let ev=calEvents();
+  if(ui.calFilter==='report')ev=ev.filter(e=>e.t.tag==='report');
+  if(ui.calFilter==='undone')ev=ev.filter(e=>e.t.status!=='done');
+  const byM={};ev.forEach(e=>{const k=e.d.slice(0,7);(byM[k]=byM[k]||[]).push(e);});
+  const all=calEvents();
+  const months=[];for(let m=1;m<=12;m++)months.push(`2026-${pad(m)}`);months.push('2027-01');
+  const counts=months.map(k=>all.filter(e=>e.d.startsWith(k)).length);
+  const maxC=Math.max(...counts,1);
+  const nowK=`${TODAY.getFullYear()}-${pad(TODAY.getMonth()+1)}`;
+  const periodic=state.tasks.filter(t=>['monthly','quarterly','yearly'].includes(t.rec));
+  $('#view-calendar').innerHTML=`
+  <div class="grid" style="gap:16px">
+    <div class="card rv" style="--d:0ms">
+      <div class="card-h"><span class="chi orange">${ic('cal','sm')}</span><div><h3>Річна панель · 2026</h3><p>щільність контрольних строків · натисніть місяць для переходу</p></div>
+        <span class="spacer"></span>
+        <div class="chips-row" style="margin:0">
+          ${[['all','Усі'],['report','Звітність'],['undone','Невиконані']].map(([v,l])=>`<button class="vchip ${ui.calFilter===v?'on':''}" data-action="cal-filter" data-v="${v}">${l}</button>`).join('')}
+        </div>
+      </div>
+      <div class="year-strip">
+        ${months.map((k,i)=>{const[y,m]=k.split('-').map(Number);
+          return `<div class="ym-cell ${k===nowK?'now':''}" style="--a:${counts[i]/maxC}" data-action="bar-jump" data-ym="${k}">
+            <b>${MONTHS_S[m-1]}${y===2027?' ’27':''}</b><span>${counts[i]}</span></div>`;}).join('')}
+      </div>
+    </div>
+    <div class="card rv" style="--d:80ms">
+      <div class="card-h"><span class="chi sky">${ic('rotate','sm')}</span><div><h3>Періодичні заходи</h3><p>постійний контроль без фіксованої дати</p></div></div>
+      <div class="chips-row" style="margin:0">
+        ${periodic.map(t=>`<button class="vchip" data-action="task-open" data-id="${t.id}" title="${esc(t.title)}"><span class="pd ${t.plan}" style="width:7px;height:7px;border-radius:3px;display:inline-block"></span>${esc(t.title.length>52?t.title.slice(0,52)+'…':t.title)} <span class="tag">${REC[t.rec]}</span></button>`).join('')}
+      </div>
+    </div>
+    <div class="rv" style="--d:140ms">
+      ${Object.keys(byM).sort().map(k=>{
+        const[y,m]=k.split('-').map(Number);
+        const items=byM[k];const done=items.filter(e=>e.t.status==='done').length;
+        let todayInserted=false;
+        const rows=items.map(e=>{
+          let marker='';
+          if(k===nowK&&!todayInserted&&e.d>=iso(TODAY)){todayInserted=true;marker=`<div class="today-line">сьогодні · ${pad(TODAY.getDate())}.${pad(TODAY.getMonth()+1)}</div>`;}
+          const past=daysTo(e.d)<0;
+          return marker+`<div class="cal-event ${past?'past':''}" data-action="task-open" data-id="${e.t.id}">
+            <span class="dt">${fmtD(e.d).slice(0,5)}</span>
+            <span class="tt">${esc(e.t.title)}<span class="sub" style="display:flex;gap:5px;margin-top:4px"><span class="tag"><span class="pd ${e.t.plan}" style="width:7px;height:7px;border-radius:3px;display:inline-block"></span>${PLANS[e.t.plan].short} · № ${e.t.num}</span>${e.t.tag==='report'?`<span class="tag" style="color:var(--amber-ink)">${ic('mail')}звіт</span>`:''}</span></span>
+            ${statusPill(e.t,false)}
+          </div>`;}).join('');
+        const tail=(k===nowK&&!todayInserted)?`<div class="today-line">сьогодні · ${pad(TODAY.getDate())}.${pad(TODAY.getMonth()+1)}</div>`:'';
+        return `<div class="month-block" id="cal-${k}">
+          <div class="month-h"><h3>${MONTHS[m-1]} ${y}</h3><span class="cnt">${items.length} строків · ${done} виконано</span><span class="line"></span></div>
+          ${rows}${tail}</div>`;}).join('')||`<div class="card empty">${ic('cal')}<b>Немає подій за обраним фільтром</b></div>`}
+    </div>
+  </div>`;
+  postRender($('#view-calendar'));
+}
+
+/* ============================ VIEW: SHELTER ============================ */
+function extStatus(e){
+  const[y,m]=e.due.split('-').map(Number);
+  const due=new Date(y,m,0);const d=Math.round((due-TODAY)/864e5);
+  if(d<0)return{c:'red',l:'Прострочено',i:'alert'};
+  if(d<60)return{c:'amber',l:'Скоро перезарядка',i:'clock'};
+  return{c:'green',l:'Справний',i:'check-c'};
+}
+function renderShelter(){
+  const sh=state.shelter,sp=shelterPct();
+  const groups=[...new Set(sh.items.map(i=>i.g))];
+  const done=sh.items.filter(i=>i.done).length;
+  $('#view-shelter').innerHTML=`
+  <div class="grid" style="gap:16px">
+    <div class="card rv" style="--d:0ms">
+      <div class="card-h"><span class="chi teal">${ic('shield-p','sm')}</span><div><h3>Готовність найпростішого укриття</h3><p>квартальна перевірка · IV квартал 2026</p></div>
+        <span class="spacer"></span>
+        <button class="btn btn-success" data-action="shelter-inspect">${ic('check-c','sm')} Зафіксувати перевірку</button>
+      </div>
+      <div class="donut-wrap">
+        <div class="donut-box" style="width:132px;height:132px">${donut([{value:sp,color:'#0D9488'},{value:100-sp,color:'#E4E1D5'}],132,17)}
+          <div class="donut-center"><div><b style="font-size:22px" data-count="${sp}">0</b><small>% готовності</small></div></div></div>
+        <div style="flex:1;min-width:220px">
+          <p style="font-size:13px;line-height:1.6;color:var(--ink2)">Виконано <b class="mono">${done}</b> із <b class="mono">${sh.items.length}</b> пунктів чек-листа.
+          Остання зафіксована перевірка: <b class="mono">${sh.lastInspection?sh.lastInspection.replace('T',' · '):'—'}</b>.</p>
+          <div class="chips-row" style="margin:10px 0 0">
+            <span class="tag">${ic('clock')}Норматив евакуації ≤ 3 хв</span>
+            <span class="tag">${ic('drop')}Вода ≥ 3 л/добу·особу</span>
+            <span class="tag">${ic('flame')}Вогнегасники — щокварталу</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="card rv" style="--d:70ms">
+        <div class="card-h"><span class="chi blue">${ic('check-c','sm')}</span><div><h3>Чек-лист готовності</h3><p>натисніть пункт, щоб позначити виконання</p></div></div>
+        ${groups.map(g=>{const items=sh.items.filter(i=>i.g===g);const gd=items.filter(i=>i.done).length;
+          return `<div class="check-group"><h4>${g}<span class="gp">${gd}/${items.length}</span></h4>
+            ${items.map(i=>`<div class="check-item ${i.done?'done':''}" data-action="shelter-toggle" data-id="${i.id}" role="checkbox" aria-checked="${i.done}" tabindex="0">
+              <span class="cb">${ic('check')}</span><span>${esc(i.l)}</span>${i.at?`<time>${fmtD(i.at).slice(0,5)}</time>`:''}
+            </div>`).join('')}</div>`;}).join('')}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card rv" style="--d:120ms">
+          <div class="card-h"><span class="chi red">${ic('flame','sm')}</span><div><h3>Первинні засоби пожежогасіння</h3><p>вогнегасники · перезарядка та перевірки</p></div></div>
+          ${sh.ext.map(e=>{const st=extStatus(e);
+            return `<div class="ext-row">
+              <div><b>${esc(e.name)}</b><small>${esc(e.place)}</small></div>
+              <span class="mono" style="font-size:11px;color:var(--muted)">перезарядка: ${e.due.split('-').reverse().join('/')}</span>
+              <span class="pill ${st.c}">${ic(st.i)}${st.l}</span>
+              <button class="btn sm" data-action="ext-check" data-id="${e.id}" title="Остання перевірка: ${fmtD(e.last)}">${ic('check','sm')} Перевірено</button>
+            </div>`;}).join('')}
+        </div>
+        <div class="card rv" style="--d:170ms">
+          <div class="card-h"><span class="chi teal">${ic('box','sm')}</span><div><h3>Запаси та ЗІЗ</h3><p>облік наявного майна · норми забезпечення</p></div></div>
+          ${sh.stock.map(s=>{const pct=Math.min(100,Math.round(s.count/s.norm*100));const low=s.count<s.norm;
+            return `<div class="stock-item">
+              <span class="si">${ic(s.icon,'sm')}</span>
+              <div class="info"><b>${esc(s.label)}</b> ${low?`<span class="pill amber" style="margin-left:6px">${ic('alert')}нижче норми</span>`:''}
+                <div class="pbar ${low?'orange':'green'}"><i style="width:${pct}%"></i></div>
+                <small style="font-size:10px;color:var(--muted)">норма: ${s.norm} ${s.unit}</small></div>
+              <div class="stepper">
+                <button data-action="stock" data-id="${s.id}" data-d="-1" aria-label="Зменшити">${ic('minus','sm')}</button>
+                <b>${s.count}</b>
+                <button data-action="stock" data-id="${s.id}" data-d="1" aria-label="Збільшити">${ic('plus','sm')}</button>
+              </div>
+            </div>`;}).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+  postRender($('#view-shelter'));
+}
+
+/* ============================ VIEW: ORDER ============================ */
+function orderVal(f,key,w=24,plain=false){
+  const v=(f[key]||'').trim();
+  if(v)return plain?esc(v):`<span class="ov">${esc(v)}</span>`;
+  const u='_'.repeat(w);
+  return plain?u:`<span class="ob">${u}</span>`;
+}
+function orderHTML(f,plain=false){
+  const V=(k,w)=>orderVal(f,k,w,plain);
+  const dateLine=f.orderDate?`«${pd(f.orderDate).getDate()}» ${MONTHS_G[pd(f.orderDate).getMonth()]} ${pd(f.orderDate).getFullYear()} р.`:(plain?'«___» ____________ 20___ р.':'<span class="ob">«___» ____________ 20___ р.</span>');
+  const num=f.orderNum?esc(f.orderNum):(plain?'______':'<span class="ob">______</span>');
+  const sigLine=plain?'____________________':'<span class="ob">____________________</span>';
+  return `
+  <div class="dc"><b>${COLLEGE_FULL}</b></div>
+  <div class="nakaz">НАКАЗ</div>
+  <div class="meta-line"><span>${dateLine}</span><span>м. Шостка</span><span>№ ${num}</span></div>
+  <h2 class="dc">Про організацію заходів цивільного захисту, пожежної безпеки, утримання найпростішого укриття та розподіл обов’язків працівників у разі загрози або виникнення надзвичайних ситуацій</h2>
+  <p>Відповідно до статей 20, 26, 32, 33, 63, 130 Кодексу цивільного захисту України, Порядку проведення евакуації у разі загрози виникнення або виникнення надзвичайних ситуацій, затвердженого постановою Кабінету Міністрів України від 30.10.2013 № 841, Вимог щодо утримання та експлуатації захисних споруд цивільного захисту, затверджених наказом МВС України від 09.07.2018 № 579, Правил пожежної безпеки для навчальних закладів та установ системи освіти України, затверджених наказом МОН України від 15.08.2016 № 974, Положення про функціональну підсистему навчання дітей дошкільного віку, учнів та студентів діям у надзвичайних ситуаціях (з питань безпеки життєдіяльності) єдиної державної системи цивільного захисту, затвердженого наказом МОН України від 21.11.2016 № 1400, з метою забезпечення належного рівня цивільного захисту, пожежної безпеки, своєчасного укриття та евакуації учасників освітнього процесу і працівників коледжу (у зв’язку зі штатною чисельністю працівників 50 осіб і менше, що не потребує утворення об’єктових формувань цивільного захисту),</p>
+  <p class="dc"><b>НАКАЗУЮ:</b></p>
+  <p class="clause"><b>1.</b> Призначити особою з питань цивільного захисту в ${COLLEGE} ${V('czPerson',30)}.</p>
+  <p class="clause"><b>2.</b> Затвердити розподіл обов’язків працівників коледжу щодо дій у разі загрози або виникнення надзвичайних ситуацій (без утворення об’єктових формувань цивільного захисту):</p>
+  <p class="subclause"><b>2.1.</b> Відповідальним за оповіщення працівників і здобувачів освіти про загрозу або виникнення надзвичайних ситуацій, подачу сигналів «Увага всім!», «Повітряна тривога» та зв’язок із оперативно-рятувальними службами (101, 102, 103, 104) призначити ${V('alertMain',26)}, дублером — ${V('alertBackup',26)}.</p>
+  <p class="subclause"><b>2.2.</b> Загальне керівництво організацією та проведенням евакуації учасників освітнього процесу і працівників коледжу покласти на ${V('evacLead',26)}.</p>
+  <p class="subclause"><b>2.3.</b> Відповідальними за проведення евакуації учасників освітнього процесу та працівників із приміщень коледжу, перевірку приміщень на відсутність людей та підтримання громадського порядку під час евакуації призначити:</p>
+  <p class="subclause">— по 1-му поверху навчального корпусу — ${V('floor1',26)};</p>
+  <p class="subclause">— по 2-му поверху навчального корпусу — ${V('floor2',26)};</p>
+  <p class="subclause">— класних керівників навчальних груп та викладачів, які проводять заняття на момент оголошення тривоги (надзвичайної ситуації), — за своїми навчальними групами;</p>
+  <p class="subclause">— керівників структурних підрозділів (завідувачів відділень, кабінетів, лабораторій, бухгалтерії, бібліотеки) — за підпорядкованих працівників та відвідувачів у відповідних приміщеннях.</p>
+  <p class="subclause"><b>2.4.</b> Відповідальними особами за утримання, підготовку до прийому людей та обслуговування найпростішого укриття призначити:</p>
+  <p class="subclause">— за утримання, технічний і санітарний стан укриття, своєчасне відкриття дверей при оголошенні сигналу «Повітряна тривога», контроль за роботою систем життєзабезпечення (освітлення, вентиляції, водопостачання, санвузлів), наявністю запасів питної води, засобів пожежогасіння, резервного освітлення та шанцевого інструменту — ${V('shelterMain',26)}, дублером — ${V('shelterBackup',26)};</p>
+  <p class="subclause">— за облік осіб, які прибувають до укриття, їх розміщення та контроль за дотриманням правил поведінки — ${V('shelterCount1',26)} та ${V('shelterCount2',26)}.</p>
+  <p class="subclause"><b>2.5.</b> Відповідальними за надання домедичної допомоги постраждалим під час надзвичайних ситуацій і перебування в укритті, комплектування та контроль термінів придатності аптечок першої медичної допомоги у навчальному корпусі та в укритті призначити ${V('med1',26)} та ${V('med2',26)}.</p>
+  <p class="subclause"><b>2.6.</b> Відповідальним за аварійне відключення електропостачання, водопостачання (за винятком систем, необхідних для функціонування укриття) в аварійних ситуаціях та під час евакуації призначити ${V('utilities',26)}.</p>
+  <p class="subclause"><b>2.7.</b> Відповідальним за евакуацію та збереження матеріальних цінностей, печаток і службової документації (журналів обліку, особових справ здобувачів освіти та працівників) призначити ${V('materials',26)}.</p>
+  <p class="clause"><b>3.</b> Відповідальним за укриття (п. 2.4) та евакуацію (п. 2.3) забезпечити:</p>
+  <p class="subclause"><b>3.1.</b> Безперешкодний цілодобовий доступ до найпростішого укриття під час освітнього процесу та у разі оголошення сигналу «Повітряна тривога».</p>
+  <p class="subclause"><b>3.2.</b> Наявність і актуальність покажчиків руху до укриття, планів евакуації на кожному поверсі навчального корпусу, вільний стан евакуаційних шляхів і виходів.</p>
+  <p class="subclause"><b>3.3.</b> Проведення звірки фактичної кількості здобувачів освіти та працівників, які прибули в укриття або на збірний евакуаційний пункт, зі списками навчальних груп і табелем обліку робочого часу одразу після завершення евакуації (укриття).</p>
+  <p class="clause"><b>4.</b> З метою здійснення заходів із запобігання пожежам, організації їх гасіння на початковій стадії та контролю за станом первинних засобів пожежогасіння утворити добровільну пожежну дружину (ДПД) коледжу у складі:</p>
+  <p class="subclause">начальник ДПД — ${V('dpdLead',26)};</p>
+  <p class="subclause">члени ДПД: ${V('dpd1',24)}; ${V('dpd2',24)}; ${V('dpd3',24)}.</p>
+  <p class="subclause"><b>4.1.</b> Начальнику ДПД спільно з особою з питань цивільного захисту розподілити конкретні обов’язки між членами ДПД на випадок виникнення пожежі (виклик підрозділів ДСНС, перевірка приміщень на наявність людей, застосування вогнегасників і внутрішніх пожежних кранів, зустріч пожежно-рятувальних підрозділів).</p>
+  <p class="subclause"><b>4.2.</b> Забезпечити регулярну перевірку наявності та справності первинних засобів пожежогасіння (вогнегасників), пожежних щитів у навчальних приміщеннях та в укритті.</p>
+  <p class="clause"><b>5.</b> Особі з питань цивільного захисту ${V('czPerson',26)}:</p>
+  <p class="subclause"><b>5.1.</b> Переглянути та за потреби оновити Інструкцію щодо дій персоналу коледжу в разі загрози або виникнення надзвичайних ситуацій (відповідно до ч. 2 ст. 130 Кодексу цивільного захисту України) та Правила поведінки в укритті.</p>
+  <p class="subclause"><b>5.2.</b> Провести позаплановий (цільовий) інструктаж із призначеними відповідальними особами та членами добровільної пожежної дружини під підпис у відповідних журналах реєстрації інструктажів.</p>
+  <p class="clause"><b>6.</b> ${V('hr',26)} ознайомити з цим наказом усіх зазначених у ньому працівників під особистий підпис.</p>
+  <p class="clause"><b>7.</b> Контроль за виконанням цього наказу залишаю за собою.</p>
+  <div class="sig"><span>Директор</span><span>Марина АМЕЛІНА</span></div>
+  <div class="sig" style="margin-top:16px;font-weight:400"><span>Особа з питань цивільного захисту</span><span>${sigLine}</span></div>
+  <p style="margin-top:20px"><b>З наказом ознайомлені:</b></p>
+  ${[1,2,3,4,5].map(()=>`<p style="margin:10px 0">${sigLine} / ${sigLine} / «___» ____________ 20___ р.</p>`).join('')}`;
+}
+function renderOrder(){
+  const f=state.order,filled=orderFilled(),total=ORDER_FIELDS.length;
+  const groups=[...new Set(ORDER_FIELDS.map(x=>x.g))];
+  $('#view-order').innerHTML=`
+  <div class="order-grid">
+    <div class="card order-form rv" style="--d:0ms">
+      <div class="card-h"><span class="chi orange">${ic('pen','sm')}</span><div><h3>Реквізити та призначення</h3><p>посада, ПІБ · підказки зі штатного довідника</p></div></div>
+      <div class="hr-year" style="margin-bottom:14px"><small><span>Заповнено полів</span><span>${filled} / ${total}</span></small>
+        <div class="pbar ${filled===total?'green':'orange'}"><i style="width:${Math.round(filled/total*100)}%"></i></div></div>
+      <div class="form-grid" style="margin-bottom:14px">
+        <div class="fg"><label>Дата наказу</label><input type="date" data-order="orderDate" value="${esc(f.orderDate)}"></div>
+        <div class="fg"><label>Номер наказу</label><input type="text" data-order="orderNum" value="${esc(f.orderNum)}" placeholder="напр. 01-ЦЗ"></div>
+      </div>
+      ${groups.map(g=>`<div class="og"><h4>${g}</h4>
+        ${ORDER_FIELDS.filter(x=>x.g===g).map(x=>{const v=(f[x.k]||'').trim();
+          return `<div class="ofield ${v?'filled':''}" id="of-${x.k}"><label><span class="st"></span>${x.l}</label>
+            <input type="text" list="roster" data-order="${x.k}" value="${esc(f[x.k]||'')}" placeholder="посада, ПІБ"></div>`;}).join('')}
+      </div>`).join('')}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-accent" data-action="order-sample">${ic('users','sm')} Заповнити прикладом</button>
+        <button class="btn" data-action="order-clear">${ic('rotate','sm')} Очистити</button>
+      </div>
+    </div>
+    <div class="order-preview-pane rv" style="--d:90ms">
+      <div class="order-actions">
+        <span class="pill ${filled===total?'green':'amber'}">${ic(filled===total?'check-c':'alert')}${filled===total?'Наказ готовий до підпису':'Незаповнених полів: '+(total-filled)}</span>
+        <button class="btn sm" data-action="order-copy">${ic('copy','sm')} Копіювати</button>
+        <button class="btn sm btn-primary" data-action="order-doc">${ic('dl','sm')} Завантажити .doc</button>
+        <button class="btn sm" data-action="order-print">${ic('print','sm')} Друк</button>
+        <label class="hl-toggle"><input type="checkbox" id="order-hl" ${ui.orderHL?'checked':''}> Підсвічувати пропуски</label>
+      </div>
+      <div class="doc-sheet ${ui.orderHL?'':'no-hl'}" id="order-sheet">${orderHTML(f)}</div>
+    </div>
+  </div>`;
+  postRender($('#view-order'));
+}
+function updateOrderPreview(){
+  const sheet=$('#order-sheet');if(sheet)sheet.innerHTML=orderHTML(state.order);
+  const filled=orderFilled(),total=ORDER_FIELDS.length;
+  const pane=$('.order-preview-pane .pill');
+  if(pane){pane.className='pill '+(filled===total?'green':'amber');pane.innerHTML=ic(filled===total?'check-c':'alert')+(filled===total?'Наказ готовий до підпису':'Незаповнених полів: '+(total-filled));}
+  const bar=$('.order-form .hr-year');
+  if(bar){bar.querySelector('small span:last-child').textContent=`${filled} / ${total}`;bar.querySelector('.pbar i').style.width=Math.round(filled/total*100)+'%';bar.querySelector('.pbar').className='pbar '+(filled===total?'green':'orange');}
+  ORDER_FIELDS.forEach(x=>{const w=$('#of-'+x.k);if(w)w.classList.toggle('filled',!!(state.order[x.k]||'').trim());});
+  updateBadges();
+}
+
+/* ============================ DOCUMENTS ============================ */
+function planTableMain(){
+  const secs={war:'Заходи цивільного захисту в умовах правового режиму воєнного стану та під час ліквідації наслідків збройної агресії Російської Федерації',improve:'Заходи з удосконалення єдиної державної системи цивільного захисту',training:'Заходи з підготовки та визначення стану готовності органів управління, сил та засобів єдиної державної системи цивільного захисту'};
+  let rows='',lastSec=null;
+  state.tasks.filter(t=>t.plan==='main').forEach(t=>{
+    if(t.section!==lastSec){lastSec=t.section;if(t.section)rows+=`<tr class="secrow"><td colspan="5">${secs[t.section]}</td></tr>`;}
+    rows+=`<tr><td>${t.num}</td><td>${esc(t.title)}${t.desc?'<br><i>'+esc(t.desc)+'</i>':''}</td><td>${t.resp.map(esc).join(', ')}</td><td>${esc(t.dueText)}</td><td>${esc(t.ind)}</td></tr>`;
+  });
+  return `<table><tr><th style="width:6%">№</th><th style="width:44%">Найменування заходу</th><th style="width:18%">Відповідальні</th><th style="width:16%">Строк</th><th style="width:16%">Показники виконання</th></tr>${rows}</table>`;
+}
+function planTableWork(){
+  const rows=seedTasks().filter(t=>t.plan==='work').map(t=>`<tr><td>${t.num}</td><td>${esc(t.title)}${t.desc?'<br><i>'+esc(t.desc)+'</i>':''}</td><td>${esc(t.dueText)}</td><td>${t.resp.map(esc).join(', ')}</td><td></td></tr>`).join('');
+  return `<table><tr><th style="width:6%">№</th><th style="width:52%">Зміст заходу</th><th style="width:18%">Термін виконання</th><th style="width:18%">Відповідальна особа</th><th style="width:6%">Примітка</th></tr>${rows}</table>`;
+}
+function docNakaz2026(){
+  return `<div class="dc"><b>${COLLEGE_FULL}</b></div>
+  <div class="nakaz">НАКАЗ</div>
+  <div class="meta-line"><span>«___» ____________ 2026 р.</span><span>м. Шостка</span><span>№ ______</span></div>
+  <h2 class="dc">Про затвердження Плану основних заходів цивільного захисту на 2026 рік</h2>
+  <p>Відповідно до статей 19 та 130 Кодексу цивільного захисту України, розпорядження голови Сумської обласної державної адміністрації – начальника обласної військової адміністрації від 27.03.2026 № 197-ОД «Про затвердження плану основних заходів цивільного захисту Сумської області на 2026 рік», наказу управління охорони здоров’я Сумської обласної державної адміністрації від 07.04.2026 № 236-ОД «Про затвердження Плану основних заходів цивільного захисту галузі охорони здоров’я Сумської області на 2026 рік», з метою вдосконалення підготовки органів управління і сил цивільного захисту коледжу, забезпечення виконання заходів по попередженню та зниженню загрози виникнення надзвичайних ситуацій техногенного та природного характеру, мінімізації їх наслідків у разі виникнення,</p>
+  <p class="dc"><b>НАКАЗУЮ:</b></p>
+  <p class="clause"><b>1.</b> Затвердити План основних заходів цивільного захисту ${COLLEGE} на 2026 рік (далі – План), що додається.</p>
+  <p class="clause"><b>2.</b> Заступнику директора з адміністративно-господарської роботи, начальнику штабу цивільного захисту коледжу, завідувачам відділень, викладачам забезпечити:</p>
+  <p class="subclause">1) неухильне виконання заходів, передбачених Планом, у встановлені терміни;</p>
+  <p class="subclause">2) надання до управління охорони здоров’я Сумської обласної державної адміністрації інформації про виконання кожного пункту Плану у визначені терміни на електронну адресу: ${UOZ}.</p>
+  <p class="clause"><b>3.</b> Начальнику штабу цивільного захисту коледжу ознайомити з цим наказом та Планом працівників коледжу.</p>
+  <p class="clause"><b>4.</b> Контроль за виконанням цього наказу залишаю за собою.</p>
+  <div class="sig"><span>Директор</span><span>Марина АМЕЛІНА</span></div>
+  <p style="margin-top:24px;text-align:right">Додаток до наказу ${COLLEGE}<br>«___» ____________ 2026 р. № ____</p>
+  <h2 class="dc">ПЛАН<br>основних заходів цивільного захисту ${COLLEGE} на 2026 рік</h2>
+  ${planTableMain()}
+  <div class="sig"><span>Начальник штабу ЦЗ</span><span>Роман АНІКУШИН</span></div>`;
+}
+function docPlanWork(){
+  return `<h2 class="dc">ПЛАН РОБОТИ<br>відповідального за цивільний захист ${COLLEGE}<br>на 2026 рік</h2>
+  ${planTableWork()}
+  <div class="sig"><span>Відповідальний за цивільний захист</span><span>Роман АНІКУШИН</span></div>`;
+}
+const RULES_HTML=`<h2 class="dc">ПАМ’ЯТКА<br>Правила поведінки в укритті</h2>
+<ol>${['Прибувайте до укриття організовано, без паніки, за визначеними маршрутами евакуації.','Негайно повідомте відповідального за облік осіб про свою присутність; пройдіть звірку за списками.','Займіть місця для сидіння; не захаращуйте проходи, входи та вентиляційні отвори.','Забороняється паління, використання відкритого вогню та легкозаймистих речовин.','Не торкайтеся підозрілих предметів; про виявлення негайно повідомте відповідальну особу.','Дотримуйтеся тиші під час прослуховування сигналів оповіщення та повідомлень.','Вода та медикаменти використовуються за призначенням; запаси зберігаються у визначених місцях.','За погіршення самопочуття зверніться до відповідального за домедичну допомогу.','Не залишайте укриття до офіційного сигналу «Відбій повітряної тривоги».','Після відбою виходьте організовано за командою відповідального; допоможіть маломобільним особам.'].map(r=>`<li style="margin:7px 0">${r}</li>`).join('')}</ol>
+<p style="margin-top:16px">Відповідальний за утримання укриття призначається наказом по коледжу. Правила розміщуються біля входу до укриття та всередині приміщення.</p>`;
+const INSTR_HTML=`<h2 class="dc">ПРОЄКТ ІНСТРУКЦІЇ<br>Дії персоналу коледжу під час сигналу «Повітряна тривога»</h2>
+<p><i>Розроблено відповідно до ч. 2 ст. 130 Кодексу цивільного захисту України (п. 5.1 проєкту наказу «Організація ЦЗ — 2027»).</i></p>
+<p class="clause"><b>1. Оповіщення.</b> Черговий персонал, отримавши сигнал «Повітряна тривога» з офіційних джерел (ДСНС, обласна військова адміністрація, офіційні застосунки), невідкладно подає сигнал «Увага всім!», увімкнувши систему оповіщення, та дублює повідомлення у робочі чати. За потреби — виклик 101.</p>
+<p class="clause"><b>2. Припинення занять.</b> Викладачі припиняють заняття, організовують шикування груп, перевіряють наявність здобувачів освіти за списками.</p>
+<p class="clause"><b>3. Евакуація.</b> Рух до укриття здійснюється за затвердженими маршрутами. Відповідальні по поверхах перевіряють усі приміщення (кабінети, лабораторії, санвузли) на відсутність людей. Двері укриття мають бути відчинені негайно. Нормативний час евакуації — до 3 хвилин.</p>
+<p class="clause"><b>4. Облік в укритті.</b> Відповідальні за облік проводять звірку зі списками груп і табелем обліку робочого часу та доповідають керівнику евакуації про відсутніх.</p>
+<p class="clause"><b>5. Перебування.</b> Дотримання Правил поведінки в укритті. Домедична допомога надається відповідальними особами. Контроль стану систем життєзабезпечення — за відповідальним з утримання укриття.</p>
+<p class="clause"><b>6. Відбій.</b> Повернення до навчального корпусу — лише після офіційного сигналу «Відбій повітряної тривоги», організовано, за командою керівника евакуації. Факт тривоги, час евакуації та виявлені недоліки фіксуються у журналі; доповідь директору коледжу.</p>
+<div class="sig"><span>Начальник штабу ЦЗ</span><span>Роман АНІКУШИН</span></div>`;
+const DOCS=[
+  {id:'nakaz2026',kind:'Наказ + План',kc:'blue',icon:'file',title:'Про затвердження Плану основних заходів ЦЗ на 2026 рік',meta:'16 заходів · УОЗ Сумської ОДА · 2026',build:docNakaz2026,file:'Наказ_План_ЦЗ_2026'},
+  {id:'planwork',kind:'План',kc:'teal',icon:'list',title:'План роботи відповідального за ЦЗ на 2026 рік',meta:'17 пунктів · Анікушин Р. С.',build:docPlanWork,file:'План_роботи_відповідального_ЦЗ_2026'},
+  {id:'nakaz2027',kind:'Проєкт наказу',kc:'orange',icon:'pen',title:'Організація ЦЗ, пожежна безпека, утримання укриття — 2027',meta:'Шаблон · відображає поточний стан конструктора',build:()=>orderHTML(state.order,true),file:'Наказ_Організація_ЦЗ_2027',toOrder:true},
+  {id:'rules',kind:'Пам’ятка',kc:'green',icon:'book',title:'Правила поведінки в укритті',meta:'10 правил · для розміщення в укритті',build:()=>RULES_HTML,file:'Правила_поведінки_в_укритті'},
+  {id:'instr',kind:'Проєкт інструкції',kc:'sky',icon:'siren',title:'Дії персоналу під час сигналу «Повітряна тривога»',meta:'6 розділів · ч. 2 ст. 130 КЦЗ України',build:()=>INSTR_HTML,file:'Інструкція_Повітряна_тривога'}
+];
+function renderDocs(){
+  $('#view-docs').innerHTML=`
+  <div class="grid" style="gap:16px">
+    <div class="grid g3">
+      ${DOCS.map((d,i)=>`<div class="card doc-card rv" style="--d:${i*60}ms">
+        <span class="pill ${d.kc} kind">${ic(d.icon)}${d.kind}</span>
+        <h3>${d.title}</h3><p class="meta">${d.meta}</p>
+        <div class="acts">
+          <button class="btn sm btn-primary" data-action="doc-open" data-id="${d.id}">${ic('eye','sm')} Переглянути</button>
+          <button class="btn sm" data-action="doc-dl" data-id="${d.id}" title="Завантажити .doc">${ic('dl','sm')}</button>
+          <button class="btn sm" data-action="doc-print" data-id="${d.id}" title="Друк">${ic('print','sm')}</button>
+          ${d.toOrder?`<button class="btn sm btn-accent" data-action="doc-to-order">${ic('pen','sm')} Заповнити</button>`:''}
+        </div>
+      </div>`).join('')}
+      <div class="card doc-card rv" style="--d:300ms">
+        <span class="pill slate kind">${ic('db')}Резервні копії</span>
+        <h3>Дані робочого кабінету</h3>
+        <p class="meta">Зберігаються локально (localStorage). Експортуйте копію перед очищенням браузера.</p>
+        <div class="acts">
+          <button class="btn sm" data-action="data-export">${ic('dl','sm')} Експорт JSON</button>
+          <button class="btn sm" data-action="data-import">${ic('ul','sm')} Імпорт</button>
+          <button class="btn sm btn-danger" data-action="data-reset">${ic('rotate','sm')} Скинути</button>
+        </div>
+      </div>
+    </div>
+    <div class="card rv" style="--d:360ms">
+      <div class="card-h"><span class="chi sky">${ic('info','sm')}</span><div><h3>Нормативна база</h3><p>документи, на яких ґрунтуються плани та накази</p></div></div>
+      <div class="chips-row" style="margin:0">
+        <span class="tag">${ic('book')}Кодекс цивільного захисту України · ст. 19, 20, 26, 32, 33, 63, 130</span>
+        <span class="tag">${ic('book')}ПКМУ від 30.10.2013 № 841 · порядок евакуації</span>
+        <span class="tag">${ic('book')}Наказ МВС від 09.07.2018 № 579 · утримання захисних споруд</span>
+        <span class="tag">${ic('book')}Наказ МОН від 15.08.2016 № 974 · правила пожежної безпеки</span>
+        <span class="tag">${ic('book')}Наказ МОН від 21.11.2016 № 1400 · функціональна підсистема навчання</span>
+        <span class="tag">${ic('book')}Наказ ДСНС від 12.07.2016 № 335 · перелік документів ЦЗ</span>
+        <span class="tag">${ic('book')}Лист МОЗ від 08.04.2022 № 26-04/7951/2-22 · засоби захисту</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================ VIEW: ALERTS ============================ */
+const ALGO=[
+  {t:'Отримання сигналу',d:'Черговий отримує сигнал «Повітряна тривога» з офіційних джерел: ДСНС, обласна військова адміністрація, офіційні застосунки оповіщення.',w:'Черговий персонал',n:'негайно'},
+  {t:'Оповіщення коледжу',d:'Подати сигнал «Увага всім!», увімкнути гучномовець / дзвінки, повідомити всі групи та підрозділи, продублювати в робочі чати. За потреби — виклик 101.',w:'Відповідальний за оповіщення',n:'до 1 хв'},
+  {t:'Припинення занять',d:'Викладачі припиняють заняття, шикують групи, перевіряють наявність здобувачів освіти за списками.',w:'Викладачі, класні керівники',n:'до 1 хв'},
+  {t:'Евакуація до укриття',d:'Організований рух за маршрутами. Відповідальні по поверхах перевіряють приміщення на відсутність людей. Двері укриття відчинені безперешкодно.',w:'Відповідальні по поверхах',n:'≤ 3 хв'},
+  {t:'Облік і перебування',d:'Звірка за списками груп і табелем, доповідь керівнику евакуації. Дотримання правил поведінки, домедична допомога за потреби.',w:'Відповідальні за облік',n:'одразу після прибуття'},
+  {t:'Відбій і повернення',d:'Після сигналу «Відбій повітряної тривоги» — організоване повернення, огляд приміщень, запис у журналі, доповідь директору.',w:'Керівник евакуації',n:'за командою'}
+];
+function renderAlerts(){
+  const done=ui.algo.size,pct=Math.round(done/ALGO.length*100);
+  $('#view-alerts').innerHTML=`
+  <div class="grid" style="gap:16px">
+    <div class="contacts rv" style="--d:0ms">
+      <a class="contact c101" href="tel:101"><span class="ci">${ic('flame')}</span><b>101</b><span>ДСНС · пожежно-рятувальна служба</span></a>
+      <a class="contact c102" href="tel:102"><span class="ci">${ic('shield')}</span><b>102</b><span>Національна поліція</span></a>
+      <a class="contact c103" href="tel:103"><span class="ci">${ic('heart')}</span><b>103</b><span>Екстрена медична допомога</span></a>
+      <a class="contact c104" href="tel:104"><span class="ci">${ic('alert')}</span><b>104</b><span>Аварійна газова служба</span></a>
+    </div>
+    <div class="grid g2">
+      <div class="card siren-card rv ${siren.active?'siren-on':''}" id="siren-card" style="--d:70ms">
+        <div class="card-h"><span class="chi orange">${ic('siren','sm')}</span><div><h3>Навчальний сигнал «Увага всім!»</h3><p>відпрацювання оповіщення · не є реальним сигналом</p></div></div>
+        <div class="siren-flex">
+          <div class="siren-visual"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="core">${ic('mega','lg')}</span></div>
+          <div style="flex:1;min-width:200px">
+            <p style="font-size:12.5px;color:var(--ink2);line-height:1.55" id="siren-status">${siren.active?'Лунає навчальний сиренний сигнал…':'Сигнал триває 8 секунд. Використовується під час інструктажів та Дня цивільного захисту.'}</p>
+            <button class="btn ${siren.active?'btn-danger':'btn-accent'}" style="margin-top:12px" data-action="siren" id="siren-btn">
+              ${ic(siren.active?'stop':'play','sm')} <span id="siren-btn-txt">${siren.active?'Зупинити сигнал':'Увімкнути навчальний сигнал'}</span>
+            </button>
+            <p style="font-size:10.5px;color:var(--muted);margin-top:9px">${ic('vol','sm')} Керування звуком — кнопка у верхній панелі. Звук вимкнено? Увімкніть його там.</p>
+          </div>
+        </div>
+        <div class="siren-banner">⚠ ЛУНАЄ НАВЧАЛЬНИЙ СИГНАЛ «УВАГА ВСІМ!» · <span id="siren-count">8</span> с</div>
+      </div>
+      <div class="card rv" style="--d:120ms">
+        <div class="card-h"><span class="chi amber">${ic('mail','sm')}</span><div><h3>Звітність та координація</h3><p>управління охорони здоров’я Сумської ОДА</p></div></div>
+        <p style="font-size:13px;line-height:1.6;color:var(--ink2)">Інформація про виконання кожного пункту Плану основних заходів ЦЗ надсилається у визначені терміни на електронну адресу:</p>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap">
+          <span class="pill sky mono" style="font-size:12.5px">${UOZ}</span>
+          <button class="btn sm" data-action="copy-email">${ic('copy','sm')} Копіювати</button>
+          <a class="btn sm btn-primary" href="mailto:${UOZ}?subject=${encodeURIComponent('ЦЗ · звітність — '+COLLEGE)}">${ic('mail','sm')} Написати лист</a>
+        </div>
+        <div class="chips-row" style="margin:14px 0 0">
+          <span class="tag">${ic('pin')}м. Шостка, Сумська область</span>
+          <span class="tag">${ic('grad')}заклад фахової передвищої медичної освіти</span>
+          <span class="tag">${ic('users')}штат ≤ 50 осіб · без об’єктових формувань</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="card rv" style="--d:170ms">
+        <div class="card-h"><span class="chi blue">${ic('act','sm')}</span><div><h3>Алгоритм «Повітряна тривога»</h3><p>відпрацювання кроків · натисніть крок для позначення</p></div>
+          <span class="spacer"></span><button class="btn sm btn-ghost" data-action="algo-reset">${ic('rotate','sm')} Скинути</button></div>
+        <div class="hr-year" style="margin-bottom:12px"><small><span>Відпрацьовано кроків</span><span>${done} / ${ALGO.length}</span></small>
+          <div class="pbar ${done===ALGO.length?'green':''}"><i style="width:${pct}%"></i></div></div>
+        ${done===ALGO.length?`<div class="alert-strip" style="background:var(--green-tint);border-color:#BFE6D6;color:var(--green-ink);margin-bottom:12px">${ic('check-c')} Алгоритм відпрацьовано повністю. Зафіксуйте результат у журналі.</div>`:''}
+        ${ALGO.map((s,i)=>`<div class="algo-step ${ui.algo.has(i)?'done':''}" data-action="algo-step" data-i="${i}" role="checkbox" aria-checked="${ui.algo.has(i)}" tabindex="0">
+          <span class="n">${ui.algo.has(i)?ic('check','sm'):i+1}</span>
+          <div><b>${s.t}</b><p>${s.d}</p><span class="who tag">${ic('user')}${s.w} · ${s.n}</span></div>
+        </div>`).join('')}
+      </div>
+      <div class="card rv" style="--d:220ms">
+        <div class="card-h"><span class="chi teal">${ic('book','sm')}</span><div><h3>Правила поведінки в укритті</h3><p>коротка версія пам’ятки</p></div>
+          <span class="spacer"></span><button class="btn sm" data-action="doc-open" data-id="rules">${ic('eye','sm')} Повністю</button></div>
+        <ol class="rules-list">
+          <li>Прибувайте організовано, без паніки, за маршрутами евакуації.</li>
+          <li>Пройдіть звірку за списками у відповідального за облік осіб.</li>
+          <li>Не захаращуйте проходи, входи та вентиляційні отвори.</li>
+          <li>Заборонено відкритий вогонь і паління.</li>
+          <li>Не торкайтеся підозрілих предметів — повідомте відповідального.</li>
+          <li>Дотримуйтеся тиші під час сигналів оповіщення.</li>
+          <li>За погіршення самопочуття — до відповідального за домедичну допомогу.</li>
+          <li>Не залишайте укриття до сигналу «Відбій повітряної тривоги».</li>
+        </ol>
+      </div>
+    </div>
+  </div>`;
+  postRender($('#view-alerts'));
+}
+
+/* ============================ DRAWER ============================ */
+let notesT=null,lastFocus=null;
+function openDrawer(id){
+  ui.drawerTask=id;lastFocus=document.activeElement;
+  renderDrawer(id);
+  $('#drawer-wrap').classList.add('open');document.body.classList.add('locked');
+  setTimeout(()=>{const b=$('#drawer .drawer-h button');if(b)b.focus();},80);
+}
+function renderDrawer(id){
+  const t=state.tasks.find(x=>x.id===id);if(!t){closeDrawer();return;}
+  const s=effStatus(t),nd=nextDue(t),ld=lastDate(t);
+  const secNames={war:'Воєнний стан',improve:'Удосконалення ЄДСЦЗ',training:'Підготовка сил'};
+  $('#drawer').innerHTML=`
+  <div class="drawer-h">
+    <span class="hazard-v"></span>
+    <div style="flex:1"><span class="pill ${PLANS[t.plan].c}">${PLANS[t.plan].short} · № ${t.num}</span></div>
+    <button class="icon-btn" data-action="drawer-close" aria-label="Закрити">${ic('x')}</button>
+  </div>
+  <div class="drawer-b">
+    <div style="display:flex;gap:7px;flex-wrap:wrap">${statusPill(t,false)}${t.tag==='report'?`<span class="pill amber">${ic('mail')}Звітність</span>`:''}${t.rec!=='once'?`<span class="pill sky">${ic('rotate')}${REC[t.rec]}</span>`:''}${t.section?`<span class="tag">${secNames[t.section]}</span>`:''}</div>
+    <h3 class="d-title">${esc(t.title)}</h3>
+    <div class="seg" role="group" aria-label="Статус">
+      ${['planned','progress','done'].map(k=>`<button class="${t.status===k?'on s-'+k:''}" data-action="status-set" data-s="${k}">${ic(STATUS[k].i,'sm')}${STATUS[k].l}</button>`).join('')}
+    </div>
+    ${s==='overdue'?`<p style="margin-top:8px;font-size:11.5px;color:var(--red-ink);font-weight:700">${ic('alert','sm')} Строк минув ${ld?Math.abs(daysTo(ld))+' дн. тому':''}. Позначте виконання або перенесіть строк.</p>`:''}
+    <div class="d-meta" style="margin-top:14px">
+      <div class="m"><small>Строк виконання</small><b>${esc(t.dueText||'—')}</b></div>
+      <div class="m"><small>${nd?'Наступна дата':'Остання дата'}</small><b class="mono">${nd?fmtD(nd):(ld?fmtD(ld):'—')}</b></div>
+      <div class="m"><small>Відповідальні</small><b>${t.resp.map(esc).join('<br>')}</b></div>
+      <div class="m"><small>Оновлено</small><b class="mono" style="font-size:11px">${t.updated?t.updated.replace('T',' · '):'—'}</b></div>
+    </div>
+    ${t.dates.length>1?`<div class="d-sec"><h5>${ic('cal','sm')}Графік контрольних дат</h5><div class="chips-row" style="margin:0">${t.dates.map(d=>`<span class="tag mono" style="${daysTo(d)<0?'':'color:var(--blue);border-color:#CFDCFA;background:var(--blue-tint)'}">${fmtD(d)}${daysTo(d)<0?' ✓':''}</span>`).join('')}</div></div>`:''}
+    ${t.desc?`<div class="d-sec"><h5>${ic('file','sm')}Опис заходу</h5><p>${esc(t.desc)}</p></div>`:''}
+    ${t.ind?`<div class="d-sec"><h5>${ic('flag','sm')}Показники (індикатори) виконання</h5><p>${esc(t.ind)}</p></div>`:''}
+    <div class="d-sec"><h5>${ic('pen','sm')}Робочі нотатки</h5>
+      <textarea class="notes-ta" data-notes="${t.id}" placeholder="Додайте нотатку: що зроблено, що залишилось…">${esc(t.notes)}</textarea>
+      <div class="saved-hint" id="notes-saved">✓ Збережено</div>
+    </div>
+    ${t.tag==='report'?`<a class="btn btn-accent" style="width:100%;justify-content:center" href="${mailto(t)}">${ic('mail','sm')} Підготувати лист до УОЗ</a>`:''}
+  </div>
+  <div class="drawer-f">
+    <button class="btn" style="flex:1;justify-content:center" data-action="task-edit" data-id="${t.id}">${ic('pen','sm')} Редагувати</button>
+    <button class="btn btn-danger" data-action="task-del" data-id="${t.id}">${ic('trash','sm')} Видалити</button>
+  </div>`;
+}
+function closeDrawer(){ui.drawerTask=null;$('#drawer-wrap').classList.remove('open');if(!$('#modal-wrap').classList.contains('open'))document.body.classList.remove('locked');if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+
+/* ============================ MODALS ============================ */
+function openModal(html,size=''){
+  lastFocus=document.activeElement;
+  const m=$('#modal');m.className=size;m.innerHTML=html;
+  $('#modal-wrap').classList.add('open');document.body.classList.add('locked');
+  setTimeout(()=>{const f=m.querySelector('input,select,textarea,button');if(f)f.focus();},80);
+}
+function closeModal(){$('#modal-wrap').classList.remove('open');if(!$('#drawer-wrap').classList.contains('open'))document.body.classList.remove('locked');if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+let confirmCb=null;
+function confirmDlg(title,msg,okLabel,cb,danger=true){
+  confirmCb=cb;
+  openModal(`<div class="modal-h"><span class="chi ${danger?'red':'blue'}">${ic(danger?'alert':'info','sm')}</span><h3>${title}</h3>
+    <button class="icon-btn" data-action="modal-close" aria-label="Закрити">${ic('x')}</button></div>
+    <div class="modal-b"><p style="font-size:13.5px;line-height:1.6;color:var(--ink2)">${msg}</p></div>
+    <div class="modal-f"><button class="btn" data-action="modal-close">Скасувати</button>
+    <button class="btn ${danger?'btn-danger':'btn-primary'}" data-action="confirm-ok">${okLabel}</button></div>`,'sm');
+}
+function taskModal(id){
+  const t=id?state.tasks.find(x=>x.id===id):null;
+  const hasDate=t?(!!t.due||t.dates.length>0):true;
+  openModal(`
+  <div class="modal-h"><span class="chi blue">${ic(t?'pen':'plus','sm')}</span><h3>${t?'Редагувати захід':'Новий захід'}</h3>
+    <button class="icon-btn" data-action="modal-close" aria-label="Закрити">${ic('x')}</button></div>
+  <form id="task-form" novalidate>
+  <div class="modal-b"><div class="form-grid">
+    <input type="hidden" name="id" value="${t?t.id:''}">
+    <div class="fg full" id="fg-title"><label>Назва заходу <em>*</em></label><input name="title" value="${esc(t?.title||'')}" placeholder="Напр., Провести інструктаж з черговим персоналом"><span class="err">Вкажіть назву заходу</span></div>
+    <div class="fg"><label>План</label><select name="plan" id="f-plan">
+      <option value="work" ${t?.plan==='work'?'selected':''}>План роботи відповідального</option>
+      <option value="main" ${(!t||t.plan==='main')?'selected':''}>План основних заходів ЦЗ</option></select></div>
+    <div class="fg"><label>№ у плані</label><input name="num" value="${esc(t?.num||'')}" placeholder="автоматично"></div>
+    <div class="fg full"><label>Відповідальні (через кому)</label><input name="resp" value="${esc(t?t.resp.join(', '):'Анікушин Р.С.')}"></div>
+    <div class="fg full"><label>Тип строку</label>
+      <div class="radio-row">
+        <label><input type="radio" name="dueType" value="date" ${hasDate?'checked':''}> Конкретна дата / дати</label>
+        <label><input type="radio" name="dueType" value="text" ${hasDate?'':'checked'}> Періодичність / текст</label>
+      </div></div>
+    <div class="fg" id="fg-date" ${hasDate?'':'hidden'}><label>Строк (дата) <em>*</em></label><input type="date" name="due" value="${t?.due||''}"><span class="err">Вкажіть дату або графік дат</span></div>
+    <div class="fg" id="fg-text" ${hasDate?'hidden':''}><label>Текст строку <em>*</em></label><input name="dueText" value="${esc(t?.dueText||'')}" placeholder="напр., щокварталу / до 01.02.2027"><span class="err">Вкажіть текст строку</span></div>
+    <div class="fg"><label>Повторюваність</label><select name="rec">${Object.entries(REC).map(([k,v])=>`<option value="${k}" ${(t?.rec||'once')===k?'selected':''}>${v}</option>`).join('')}</select></div>
+    <div class="fg full" id="fg-dates" ${hasDate?'':'hidden'}><label>Графік дат (по одній на рядок, РРРР-ММ-ДД) — для квартальних строків</label><textarea name="dates" placeholder="2026-04-20&#10;2026-06-19">${t?t.dates.join('\n'):''}</textarea></div>
+    <div class="fg"><label>Статус</label><select name="status">${['planned','progress','done'].map(k=>`<option value="${k}" ${(t?.status||'planned')===k?'selected':''}>${STATUS[k].l}</option>`).join('')}</select></div>
+    <div class="fg" id="fg-section"><label>Розділ (для основних заходів)</label><select name="section">
+      <option value="">Загальні заходи</option><option value="war" ${t?.section==='war'?'selected':''}>Воєнний стан</option>
+      <option value="improve" ${t?.section==='improve'?'selected':''}>Удосконалення ЄДСЦЗ</option>
+      <option value="training" ${t?.section==='training'?'selected':''}>Підготовка сил</option></select></div>
+    <div class="fg full"><label class="check-line"><input type="checkbox" name="tag" ${t?.tag==='report'?'checked':''}> Звітність до управління охорони здоров’я</label></div>
+    <div class="fg full"><label>Опис</label><textarea name="desc">${esc(t?.desc||'')}</textarea></div>
+    <div class="fg full"><label>Показники виконання</label><textarea name="ind" style="min-height:52px">${esc(t?.ind||'')}</textarea></div>
+  </div></div>
+  <div class="modal-f"><button type="button" class="btn" data-action="modal-close">Скасувати</button>
+    <button type="submit" class="btn btn-primary">${ic('save','sm')} ${t?'Зберегти зміни':'Створити захід'}</button></div>
+  </form>`);
+  syncTaskForm();
+}
+function syncTaskForm(){
+  const form=$('#task-form');if(!form)return;
+  const type=form.querySelector('[name=dueType]:checked').value;
+  $('#fg-date').hidden=type!=='date';$('#fg-dates').hidden=type!=='date';$('#fg-text').hidden=type!=='text';
+  $('#fg-section').style.display=form.plan.value==='main'?'':'none';
+}
+function submitTask(form){
+  const fd=new FormData(form);
+  const id=fd.get('id');const type=fd.get('dueType');
+  const title=(fd.get('title')||'').trim();
+  let ok=true;
+  $('#fg-title').classList.toggle('invalid',!title);if(!title)ok=false;
+  const datesRaw=(fd.get('dates')||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const dates=datesRaw.filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s));
+  const due=type==='date'?(fd.get('due')||null):null;
+  if(type==='date'&&!due&&!dates.length){$('#fg-date').classList.add('invalid');ok=false;}else{$('#fg-date').classList.remove('invalid');}
+  let dueText=(fd.get('dueText')||'').trim();
+  if(type==='text'&&!dueText){$('#fg-text').classList.add('invalid');ok=false;}else{$('#fg-text').classList.remove('invalid');}
+  if(!ok)return;
+  if(type==='date'&&!dueText){dueText=dates.length>1?'до '+dates.map(fmtD).join(' · '):'до '+fmtD(due||dates[0]);}
+  const plan=fd.get('plan');
+  let num=(fd.get('num')||'').trim();
+  if(!num){const nums=state.tasks.filter(t=>t.plan===plan).map(t=>parseInt(t.num)||0);num=String(Math.max(0,...nums)+1);}
+  const data={plan,num,title,desc:(fd.get('desc')||'').trim(),
+    resp:(fd.get('resp')||'').split(',').map(s=>s.trim()).filter(Boolean),
+    dueText,due:due||null,dates,rec:fd.get('rec'),status:fd.get('status'),
+    section:plan==='main'?(fd.get('section')||null):null,tag:fd.get('tag')?'report':null,updated:nowISO()};
+  if(!data.resp.length)data.resp=['Анікушин Р.С.'];
+  if(id){const t=state.tasks.find(x=>x.id===id);Object.assign(t,data,{ind:(fd.get('ind')||'').trim()});
+    addActivity(`Оновлено захід «${title}»`,'info','pen');toast('Захід оновлено','success');ui.lastTouch=id;
+  }else{const nid='t'+Date.now();state.tasks.push({id:nid,...data,ind:(fd.get('ind')||'').trim(),notes:''});
+    addActivity(`Створено захід «${title}»`,'success','plus');toast('Захід створено','success');ui.lastTouch=nid;}
+  save();closeModal();closeDrawer();rerender();
+}
+function viewSaveModal(){
+  openModal(`<div class="modal-h"><span class="chi blue">${ic('save','sm')}</span><h3>Зберегти вигляд</h3>
+    <button class="icon-btn" data-action="modal-close">${ic('x')}</button></div>
+  <form id="view-form"><div class="modal-b">
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px">Поточні фільтри та сортування буде збережено як швидкий вигляд.</p>
+    <div class="fg"><label>Назва вигляду <em>*</em></label><input name="name" required placeholder="Напр., Звітність І півріччя" maxlength="32"></div>
+  </div><div class="modal-f"><button type="button" class="btn" data-action="modal-close">Скасувати</button>
+  <button type="submit" class="btn btn-primary">${ic('save','sm')} Зберегти</button></div></form>`,'sm');
+}
+function docModal(id){
+  const d=DOCS.find(x=>x.id===id);if(!d)return;
+  openModal(`<div class="modal-h"><span class="chi ${d.kc}">${ic(d.icon,'sm')}</span><h3>${d.title}</h3>
+    <button class="btn sm" data-action="doc-copy" data-id="${d.id}">${ic('copy','sm')} Копіювати</button>
+    <button class="btn sm" data-action="doc-dl" data-id="${d.id}">${ic('dl','sm')} .doc</button>
+    <button class="btn sm btn-primary" data-action="doc-print" data-id="${d.id}">${ic('print','sm')} Друк</button>
+    <button class="icon-btn" data-action="modal-close" aria-label="Закрити">${ic('x')}</button></div>
+  <div class="modal-b" style="background:#EFEDE6;padding:22px"><div class="doc-sheet" style="max-height:none">${d.build()}</div></div>`,'lg');
+}
+
+/* ============================ TOASTS & UNDO ============================ */
+let toastN=0;const toastTimers={};
+function toast(msg,type='info',action=null,ms=4500){
+  const id='t'+(++toastN);
+  const icons={success:'check-c',info:'info',warn:'alert',danger:'alert'};
+  const el=document.createElement('div');
+  el.className='toast '+type;el.id=id;
+  el.innerHTML=`${ic(icons[type])}<p>${msg}</p>${action?`<button class="ta" data-action="toast-act" data-t="${id}">${action}</button>`:''}<button class="tx" data-action="toast-x" data-t="${id}" aria-label="Закрити">${ic('x','sm')}</button>`;
+  const box=$('#toasts');box.appendChild(el);
+  while(box.children.length>3)box.firstChild.remove();
+  toastTimers[id]=setTimeout(()=>dismissToast(id),action?7000:ms);
+  el.addEventListener('mouseenter',()=>clearTimeout(toastTimers[id]));
+  el.addEventListener('mouseleave',()=>{toastTimers[id]=setTimeout(()=>dismissToast(id),2500);});
+}
+function dismissToast(id){const el=document.getElementById(id);if(!el)return;clearTimeout(toastTimers[id]);el.classList.add('out');setTimeout(()=>el.remove(),300);}
+function snapshotTasks(){ui.undo={kind:'tasks',data:JSON.parse(JSON.stringify(state.tasks))};}
+function doUndo(){
+  if(!ui.undo)return;
+  if(ui.undo.kind==='tasks'){state.tasks=ui.undo.data;}
+  else if(ui.undo.kind==='order'){state.order=ui.undo.data;}
+  ui.undo=null;save();rerender();toast('Дію скасовано','success');
+}
+
+/* ============================ EXPORT / PRINT / COPY ============================ */
+function wordWrap(title,inner){
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(title)}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page{size:A4;margin:2cm}body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.45;color:#000}h2{font-size:13pt;text-align:center}.dc{text-align:center}.nakaz{text-align:center;font-weight:bold;letter-spacing:6pt;font-size:15pt}.meta-line{margin:10pt 0}.clause{margin:8pt 0;text-align:justify}.subclause{margin:5pt 0 5pt 22pt;text-align:justify}.sig{margin-top:18pt;font-weight:bold}table{border-collapse:collapse;width:100%}td,th{border:1pt solid #000;padding:4pt;font-size:9.5pt;vertical-align:top}th{background:#EEE}.secrow td{background:#DDD;font-weight:bold;text-align:center;font-style:italic}p{margin:6pt 0;text-align:justify}ol,ul{margin:6pt 0 6pt 20pt}</style></head><body>${inner}</body></html>`;
+}
+function download(name,content,mime){
+  const blob=new Blob(['\ufeff'+content],{type:mime});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);
+}
+function htmlToText(html){
+  const div=document.createElement('div');
+  div.innerHTML=html.replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|tr|h1|h2|li|table)>/gi,'\n').replace(/<\/td>/gi,'\t');
+  return div.textContent.replace(/\n{3,}/g,'\n\n').replace(/[ \t]+\n/g,'\n').trim();
+}
+function copyText(text,msg='Скопійовано в буфер обміну'){
+  const done=()=>toast(msg,'success');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(()=>fallback());}
+  else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Не вдалося скопіювати','warn');}ta.remove();}
+}
+function printHTML(inner){
+  const root=$('#print-root');root.innerHTML=`<div class="doc-sheet">${inner}</div>`;
+  document.body.classList.add('printing');
+  const cleanup=()=>{document.body.classList.remove('printing');root.innerHTML='';window.removeEventListener('afterprint',cleanup);};
+  window.addEventListener('afterprint',cleanup);
+  setTimeout(()=>{window.print();setTimeout(cleanup,1500);},60);
+}
+function exportPlanDoc(){
+  const list=filteredTasks();
+  const rows=list.map(t=>`<tr><td>${t.num}</td><td>${esc(t.title)}</td><td>${t.resp.map(esc).join(', ')}</td><td>${esc(t.dueText)}</td><td>${STATUS[effStatus(t)].l}</td><td>${esc(t.notes)}</td></tr>`).join('');
+  const inner=`<h2>ВИБІРКА ІЗ ПЛАНІВ ЦЗ · ${COLLEGE}<br>станом на ${fmtD(iso(TODAY))}</h2>
+  <p>Показано заходів: ${list.length}. Відповідальний: Анікушин Р. С.</p>
+  <table><tr><th>№</th><th>Захід</th><th>Відповідальні</th><th>Строк</th><th>Статус</th><th>Нотатки</th></tr>${rows}</table>`;
+  download('Вибірка_планів_ЦЗ.doc',wordWrap('Вибірка планів ЦЗ',inner),'application/msword');
+  toast('Вибірку експортовано у .doc','success');
+}
+
+/* ============================ SIREN ============================ */
+const siren={active:false,ctx:null,osc:null,gain:null,timer:null,iv:null};
+function startSiren(){
+  if(!state.prefs.sound){toast('Звук вимкнено. Увімкніть його кнопкою у верхній панелі.','warn');return;}
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    siren.ctx=new AC();
+    siren.osc=siren.ctx.createOscillator();siren.gain=siren.ctx.createGain();
+    siren.osc.type='sine';siren.osc.connect(siren.gain);siren.gain.connect(siren.ctx.destination);
+    const t0=siren.ctx.currentTime+0.05;
+    for(let k=0;k<3;k++){const s=t0+k*2.6;
+      siren.osc.frequency.setValueAtTime(430,s);
+      siren.osc.frequency.linearRampToValueAtTime(790,s+1.3);
+      siren.osc.frequency.linearRampToValueAtTime(430,s+2.6);}
+    siren.gain.gain.setValueAtTime(0,t0);
+    siren.gain.gain.linearRampToValueAtTime(0.07,t0+0.35);
+    siren.gain.gain.setValueAtTime(0.07,t0+7.4);
+    siren.gain.gain.linearRampToValueAtTime(0,t0+8);
+    siren.osc.start(t0);siren.osc.stop(t0+8.05);
+    siren.active=true;
+    const end=Date.now()+8000;
+    siren.iv=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));const c=$('#siren-count');if(c)c.textContent=left;const b=$('#siren-btn-txt');if(b)b.textContent=`Зупинити сигнал (${left} с)`;},200);
+    siren.timer=setTimeout(()=>stopSiren(),8150);
+    const card=$('#siren-card');if(card)card.classList.add('siren-on');
+    const btn=$('#siren-btn');if(btn){btn.classList.remove('btn-accent');btn.classList.add('btn-danger');btn.querySelector('use').setAttribute('href','#i-stop');}
+    const st=$('#siren-status');if(st)st.textContent='Лунає навчальний сиренний сигнал…';
+    addActivity('Увімкнено навчальний сигнал «Увага всім!» (відпрацювання)','info','siren');
+  }catch(e){toast('Аудіо недоступне у цьому браузері','warn');}
+}
+function stopSiren(){
+  clearTimeout(siren.timer);clearInterval(siren.iv);
+  try{if(siren.osc)siren.osc.stop();}catch(_){}
+  try{if(siren.ctx)siren.ctx.close();}catch(_){}
+  siren.active=false;siren.ctx=siren.osc=siren.gain=null;
+  const card=$('#siren-card');if(card)card.classList.remove('siren-on');
+  const btn=$('#siren-btn');if(btn){btn.classList.add('btn-accent');btn.classList.remove('btn-danger');btn.querySelector('use').setAttribute('href','#i-play');const t=$('#siren-btn-txt');if(t)t.textContent='Увімкнути навчальний сигнал';}
+  const st=$('#siren-status');if(st)st.textContent='Сигнал триває 8 секунд. Використовується під час інструктажів та Дня цивільного захисту.';
+}
+function renderMute(){
+  const b=$('#mute-btn');
+  b.innerHTML=ic(state.prefs.sound?'vol':'vol-x');
+  b.classList.toggle('muted',!state.prefs.sound);
+  b.title=state.prefs.sound?'Звук увімкнено — вимкнути':'Звук вимкнено — увімкнути';
+  b.setAttribute('aria-label',b.title);
+}
+
+/* ============================ ACTIONS ============================ */
+document.addEventListener('click',e=>{
+  const actEl=e.target.closest('[data-action]');
+  if(actEl){
+    const a=actEl.dataset.action,id=actEl.dataset.id;
+    switch(a){
+      case 'nav':case 'goto':navigate(actEl.dataset.view);return;
+      case 'menu':$('#sidebar').classList.add('open');$('#side-scrim').classList.add('show');return;
+      case 'menu-close':closeMenu();return;
+      case 'new-task':taskModal(null);return;
+      case 'goto-overdue':ui.filters={plan:'all',status:'overdue',resp:'all',q:'',tag:false,periodic:false,month:null};ui.sort='due';navigate('tasks');return;
+      case 'legend':ui.filters={plan:'all',status:actEl.dataset.s,resp:'all',q:'',tag:false,periodic:false,month:null};navigate('tasks');return;
+      case 'search-clear':ui.filters.q='';$('#global-search').value='';$('#search-x').hidden=true;if(ui.view==='tasks')renderTasks();return;
+      case 'mute':state.prefs.sound=!state.prefs.sound;if(!state.prefs.sound&&siren.active)stopSiren();renderMute();save();toast(state.prefs.sound?'Звук увімкнено':'Звук вимкнено','info');return;
+      case 'siren':siren.active?stopSiren():startSiren();return;
+      case 'task-open':openDrawer(id);return;
+      case 'task-edit':closeDrawer();taskModal(id);return;
+      case 'task-del':{
+        const t=state.tasks.find(x=>x.id===id);if(!t)return;
+        confirmDlg('Видалити захід?',`«${esc(t.title)}» буде видалено з плану. Дію можна скасувати одразу після видалення.`,'Видалити',()=>{
+          snapshotTasks();state.tasks=state.tasks.filter(x=>x.id!==id);ui.selected.delete(id);
+          addActivity(`Видалено захід «${t.title}»`,'danger','trash');
+          save();closeDrawer();rerender();toast('Захід видалено','danger','Відновити');
+        });return;}
+      case 'status-cycle':{
+        const t=state.tasks.find(x=>x.id===id);if(!t)return;
+        const order=['planned','progress','done'];
+        t.status=order[(order.indexOf(t.status)+1)%3];t.updated=nowISO();
+        if(t.status==='done')addActivity(`Виконано: «${t.title}»`,'success','check-c');
+        save();rerender();toast(`Статус: ${STATUS[t.status].l}`,t.status==='done'?'success':'info');return;}
+      case 'status-set':{
+        const t=state.tasks.find(x=>x.id===ui.drawerTask);if(!t)return;
+        t.status=actEl.dataset.s;t.updated=nowISO();
+        if(t.status==='done')addActivity(`Виконано: «${t.title}»`,'success','check-c');
+        save();rerender();return;}
+      case 'bulk-done':case 'bulk-progress':{
+        const st=a==='bulk-done'?'done':'progress';const n=ui.selected.size;
+        snapshotTasks();state.tasks.forEach(t=>{if(ui.selected.has(t.id)){t.status=st;t.updated=nowISO();}});
+        addActivity(`Групова зміна статусу (${n} заходів → ${STATUS[st].l})`,'info','check-c');
+        ui.selected.clear();save();rerender();toast(`${n} заходів → «${STATUS[st].l}»`,'success','Відновити');return;}
+      case 'bulk-del':{
+        const n=ui.selected.size;
+        confirmDlg('Видалити обрані заходи?',`Буде видалено заходів: ${n}. Дію можна скасувати.`,'Видалити',()=>{
+          snapshotTasks();state.tasks=state.tasks.filter(t=>!ui.selected.has(t.id));
+          addActivity(`Групове видалення (${n} заходів)`,'danger','trash');
+          ui.selected.clear();save();rerender();toast(`Видалено заходів: ${n}`,'danger','Відновити');
+        });return;}
+      case 'bulk-clear':ui.selected.clear();renderTasks();return;
+      case 'view-apply':{
+        const v=state.views.find(x=>x.id===id);if(!v)return;
+        ui.filters={plan:'all',status:'all',resp:'all',q:'',tag:false,periodic:false,month:null,...v.f};
+        ui.sort=v.sort||'manual';$('#global-search').value=ui.filters.q||'';$('#search-x').hidden=!ui.filters.q;
+        renderTasks();return;}
+      case 'view-del':{
+        e.stopPropagation();state.views=state.views.filter(v=>v.id!==id||v.builtin);save();renderTasks();toast('Вигляд видалено','info');return;}
+      case 'view-save':viewSaveModal();return;
+      case 'filters-reset':ui.filters={plan:'all',status:'all',resp:'all',q:'',tag:false,periodic:false,month:null};$('#global-search').value='';$('#search-x').hidden=true;renderTasks();return;
+      case 'export-plan':exportPlanDoc();return;
+      case 'drawer-close':closeDrawer();return;
+      case 'modal-close':closeModal();return;
+      case 'confirm-ok':{const cb=confirmCb;confirmCb=null;closeModal();if(cb)cb();return;}
+      case 'toast-act':dismissToast(actEl.dataset.t);doUndo();return;
+      case 'toast-x':dismissToast(actEl.dataset.t);return;
+      case 'act-expand':ui.actAll=!ui.actAll;renderDashboard();return;
+      case 'bar-jump':{
+        const ym=actEl.dataset.ym;
+        if(ui.view!=='calendar')navigate('calendar');
+        setTimeout(()=>{const block=document.getElementById('cal-'+ym);
+          if(block){block.scrollIntoView({behavior:'smooth',block:'start'});block.style.transition='background .4s';block.style.background='#FFF2E8';setTimeout(()=>block.style.background='',1200);}
+          else toast('Немає контрольних строків у цьому місяці','info');},80);return;}
+      case 'cal-filter':ui.calFilter=actEl.dataset.v;renderCalendar();return;
+      case 'shelter-toggle':{
+        const it=state.shelter.items.find(x=>x.id===id);if(!it)return;
+        it.done=!it.done;it.at=it.done?iso(TODAY):null;save();renderShelter();updateBadges();return;}
+      case 'shelter-inspect':{
+        state.shelter.lastInspection=nowISO();
+        addActivity(`Зафіксовано квартальну перевірку укриття · готовність ${shelterPct()}%`,'success','shield-p');
+        save();renderShelter();toast(`Перевірку зафіксовано · готовність ${shelterPct()}%`,'success');return;}
+      case 'ext-check':{
+        const ex=state.shelter.ext.find(x=>x.id===id);if(!ex)return;
+        ex.last=iso(TODAY);addActivity(`Перевірено вогнегасник ${ex.name} (${ex.place})`,'info','flame');
+        save();renderShelter();toast(`${ex.name}: перевірку зафіксовано`,'success');return;}
+      case 'stock':{
+        const s=state.shelter.stock.find(x=>x.id===id);if(!s)return;
+        const before=s.count;s.count=Math.max(0,Math.min(999,s.count+ +actEl.dataset.d));
+        if(before>=s.norm&&s.count<s.norm)toast(`«${s.label}» — запас нижче норми (${s.count}/${s.norm})`,'warn');
+        save();renderShelter();return;}
+      case 'order-sample':{
+        let n=0;ORDER_FIELDS.forEach(f=>{if(!(state.order[f.k]||'').trim()){state.order[f.k]=f.s;n++;}});
+        if(!state.order.orderDate)state.order.orderDate=iso(TODAY);
+        if(!state.order.orderNum)state.order.orderNum='01-ЦЗ';
+        save();renderOrder();addActivity(`Конструктор наказу 2027: автозаповнення (${n} полів)`,'info','pen');
+        toast(n?`Заповнено полів: ${n}. Перевірте та відредагуйте за потреби.`:'Усі поля вже заповнені','success');return;}
+      case 'order-clear':{
+        confirmDlg('Очистити наказ?','Усі заповнені поля конструктора буде очищено. Дію можна скасувати.','Очистити',()=>{
+          ui.undo={kind:'order',data:JSON.parse(JSON.stringify(state.order))};
+          const fresh=seedState().order;Object.keys(fresh).forEach(k=>state.order[k]='');
+          save();renderOrder();toast('Конструктор очищено','danger','Відновити');
+        });return;}
+      case 'order-copy':copyText(htmlToText(orderHTML(state.order,true)),'Текст наказу скопійовано');return;
+      case 'order-doc':{
+        download('Наказ_Організація_ЦЗ_2027.doc',wordWrap('Наказ Організація ЦЗ 2027',orderHTML(state.order,true)),'application/msword');
+        const missing=ORDER_FIELDS.length-orderFilled();
+        addActivity('Завантажено проєкт наказу «Організація ЦЗ — 2027» (.doc)','success','dl');
+        toast(missing?`Файл збережено. Незаповнених полів: ${missing} (пропуски залишено).`:'Наказ збережено у .doc','success');return;}
+      case 'order-print':printHTML(orderHTML(state.order,true));return;
+      case 'doc-open':docModal(id);return;
+      case 'doc-dl':{const d=DOCS.find(x=>x.id===id);download(d.file+'.doc',wordWrap(d.title,d.build()),'application/msword');toast('Документ збережено у .doc','success');return;}
+      case 'doc-print':{const d=DOCS.find(x=>x.id===id);printHTML(d.build());return;}
+      case 'doc-copy':{const d=DOCS.find(x=>x.id===id);copyText(htmlToText(d.build()),'Текст документа скопійовано');return;}
+      case 'doc-to-order':closeModal();navigate('order');return;
+      case 'copy-email':copyText(UOZ,'Адресу скопійовано');return;
+      case 'algo-step':{
+        const i=+actEl.dataset.i;
+        ui.algo.has(i)?ui.algo.delete(i):ui.algo.add(i);
+        if(ui.algo.size===ALGO.length&&!ui.algoDone){ui.algoDone=true;addActivity('Алгоритм «Повітряна тривога» відпрацьовано повністю (6/6 кроків)','success','check-c');toast('Алгоритм відпрацьовано повністю ✓','success');}
+        renderAlerts();return;}
+      case 'algo-reset':ui.algo.clear();ui.algoDone=false;renderAlerts();return;
+      case 'data-export':{
+        download(`Резервна_копія_кабінету_ЦЗ_${iso(TODAY)}.json`,JSON.stringify(state,null,2),'application/json');
+        toast('Резервну копію збережено','success');return;}
+      case 'data-import':$('#imp-file').click();return;
+      case 'data-reset':{
+        confirmDlg('Скинути всі дані?','Кабінет повернеться до початкового демонстраційного стану. Поточні зміни буде втрачено без можливості скасування.','Скинути',()=>{
+          try{localStorage.removeItem(KEY);}catch(_){}
+          state=seedState();ui.selected.clear();ui.algo.clear();ui.undo=null;
+          ui.filters={plan:'all',status:'all',resp:'all',q:'',tag:false,periodic:false,month:null};ui.sort='manual';
+          save();navigate('dashboard');toast('Дані скинуто до початкового стану','success');
+        });return;}
+    }
+  }
+  const row=e.target.closest('.trow');
+  if(row&&!e.target.closest('input,button,a,select,.grip')){openDrawer(row.dataset.task);}
+});
+/* change / input delegation */
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.matches('select[data-filter]')){
+    const k=el.dataset.filter;
+    if(k==='sort')ui.sort=el.value;else ui.filters[k]=el.value;
+    renderTasks();return;
+  }
+  if(el.id==='select-all'){
+    const list=filteredTasks();
+    if(el.checked)list.forEach(t=>ui.selected.add(t.id));else list.forEach(t=>ui.selected.delete(t.id));
+    renderTasks();return;
+  }
+  if(el.matches('input[data-select]')){
+    el.checked?ui.selected.add(el.dataset.select):ui.selected.delete(el.dataset.select);
+    renderTasks();return;
+  }
+  if(el.id==='order-hl'){ui.orderHL=el.checked;const s=$('#order-sheet');if(s)s.classList.toggle('no-hl',!el.checked);return;}
+  if(el.matches('input[name=dueType],#f-plan')){syncTaskForm();return;}
+  if(el.id==='imp-file'){
+    const file=el.files[0];el.value='';if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{try{
+      const p=JSON.parse(reader.result);
+      if(!p||!Array.isArray(p.tasks))throw 0;
+      confirmDlg('Імпортувати копію?','Поточні дані кабінету буде замінено даними з файлу.','Імпортувати',()=>{
+        state={...seedState(),...p,v:3};ui.selected.clear();save();navigate(ui.view);toast('Резервну копію імпортовано','success');
+      },false);
+    }catch(_){toast('Файл не є коректною резервною копією','danger');}};
+    reader.readAsText(file);return;
+  }
+});
+let searchT=null,orderSaveT=null;
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.id==='global-search'){
+    clearTimeout(searchT);
+    searchT=setTimeout(()=>{
+      ui.filters.q=el.value.trim();$('#search-x').hidden=!ui.filters.q;
+      if(ui.view!=='tasks'){if(ui.filters.q)navigate('tasks');}
+      else renderTasks();
+    },220);return;
+  }
+  if(el.matches('input[data-order]')){
+    state.order[el.dataset.order]=el.value;
+    clearTimeout(orderSaveT);orderSaveT=setTimeout(()=>{updateOrderPreview();save();},120);
+    return;
+  }
+  if(el.matches('textarea[data-notes]')){
+    const t=state.tasks.find(x=>x.id===el.dataset.notes);if(!t)return;
+    clearTimeout(notesT);
+    notesT=setTimeout(()=>{t.notes=el.value;t.updated=nowISO();save();
+      const h=$('#notes-saved');if(h){h.classList.add('show');setTimeout(()=>h.classList.remove('show'),1500);}
+      if(ui.view==='tasks')renderTasks();
+    },450);return;
+  }
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id==='task-form'){e.preventDefault();submitTask(e.target);return;}
+  if(e.target.id==='view-form'){
+    e.preventDefault();
+    const name=(new FormData(e.target).get('name')||'').trim();if(!name)return;
+    const f=Object.fromEntries(Object.entries(ui.filters).filter(([k,v])=>v&&v!=='all'));
+    state.views.push({id:'v'+Date.now(),name,f,sort:ui.sort});
+    save();closeModal();renderTasks();toast(`Вигляд «${esc(name)}» збережено`,'success');return;
+  }
+});
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==='Escape'){
+    if($('#modal-wrap').classList.contains('open'))closeModal();
+    else if($('#drawer-wrap').classList.contains('open'))closeDrawer();
+    else closeMenu();
+    return;
+  }
+  if(e.key==='Enter'&&e.target.matches('.check-item,.algo-step')){e.target.click();return;}
+  if(typing)return;
+  if(e.key==='/'){e.preventDefault();$('#global-search').focus();return;}
+  if(e.key==='n'||e.key==='т'){e.preventDefault();taskModal(null);return;}
+  if(e.key==='Tab'&&$('#modal-wrap').classList.contains('open')){
+    const f=[...$('#modal').querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.hidden&&x.offsetParent);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+window.addEventListener('hashchange',()=>{const id=location.hash.replace('#/','');if(id&&id!==ui.view)navigate(id,false);});
+
+/* ============================ INIT ============================ */
+function startClock(){
+  const tick=()=>{const d=new Date();const el=$('#clock');if(el)el.textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;};
+  tick();setInterval(tick,1000);
+  $('#date-str').textContent=TODAY.toLocaleDateString('uk-UA',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+}
+$('#roster').innerHTML=ROSTER.map(r=>`<option value="${esc(r)}">`).join('');
+renderSidebar();renderMute();startClock();
+const initial=location.hash.replace('#/','');
+navigate(RENDER[initial]?initial:'dashboard',false);
+</script>
+</body>
+</html>
